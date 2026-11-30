@@ -1,0 +1,104 @@
+[
+ {
+  "file": "before-1.jpg",
+  "photographer": "Todd Jiang",
+  "page": "https://unsplash.com/photos/a-person-sitting-in-front-of-a-window-looking-out-HhFHcp_WPgQ",
+  "alt": "a person sitting in front of a window looking out"
+ },
+ {
+  "file": "after-1.jpg",
+  "photographer": "Austin Distel",
+  "page": "https://unsplash.com/photos/three-men-sitting-while-using-laptops-and-watching-man-beside-whiteboard-wD1LRb9OeEo",
+  "alt": "three men sitting while using laptops and watching man beside whiteboard"
+ },
+ {
+  "file": "before-2.jpg",
+  "photographer": "Vitaly Gariev",
+  "page": "https://unsplash.com/photos/two-colleagues-working-late-at-the-office-yluvXzbyqAU",
+  "alt": "Two colleagues working late at the office"
+ },
+ {
+  "file": "after-2.jpg",
+  "photographer": "Camylla Battani",
+  "page": "https://unsplash.com/photos/people-with-hands-gathered-in-the-middle-ABVE1cyT7hk",
+  "alt": "people with hands gathered in the middle"
+ },
+ {
+  "file": "before-3.jpg",
+  "photographer": "Sebastian Herrmann",
+  "page": "https://unsplash.com/photos/four-men-sitting-at-desk-talking-6jAq8MkbULo",
+  "alt": "four men sitting at desk talking"
+ },
+ {
+  "file": "after-3.jpg",
+  "photographer": "Jud Mackrill",
+  "page": "https://unsplash.com/photos/four-coworkers-smiling-around-laptop-at-table-Of_m3hMsoAA",
+  "alt": "four coworkers smiling around laptop at table"
+ },
+ {
+  "file": "before-4.jpg",
+  "photographer": "Resume Genius",
+  "page": "https://unsplash.com/photos/a-woman-sitting-in-front-of-a-laptop-computer-f2JMVDnarks",
+  "alt": "a woman sitting in front of a laptop computer"
+ },
+ {
+  "file": "after-4.jpg",
+  "photographer": "Vitaly Gariev",
+  "page": "https://unsplash.com/photos/a-diverse-group-of-colleagues-celebrating-success-in-an-office-Kxo17w7BurY",
+  "alt": "A diverse group of colleagues celebrating success in an office"
+ },
+ {
+  "file": "before-5.jpg",
+  "photographer": "Vitaly Gariev",
+  "page": "https://unsplash.com/photos/woman-resting-head-on-hand-at-desk-3n8-FB1madg",
+  "alt": "Woman resting head on hand at desk"
+ },
+ {
+  "file": "after-5.jpg",
+  "photographer": "Vitaly Gariev",
+  "page": "https://unsplash.com/photos/man-presenting-to-colleagues-in-a-modern-office-setting-SvYifX5HkeQ",
+  "alt": "Man presenting to colleagues in a modern office setting"
+ },
+ {
+  "file": "before-6.jpg",
+  "photographer": "Vitaly Gariev",
+  "page": "https://unsplash.com/photos/a-man-sitting-at-a-desk-with-his-head-in-his-hands-fru_EXsqsp4",
+  "alt": "a man sitting at a desk with his head in his hands"
+ },
+ {
+  "file": "after-6.jpg",
+  "photographer": "Vitaly Gariev",
+  "page": "https://unsplash.com/photos/a-man-and-a-woman-sitting-at-a-table-high-fiving-each-other-l6I8PWGnAVQ",
+  "alt": "a man and a woman sitting at a table high fiving each other"
+ },
+ {
+  "file": "before-7.jpg",
+  "photographer": "Afif Ramdhasuma",
+  "page": "https://unsplash.com/photos/man-and-woman-pointing-fingers-mv38TB_Ljj8",
+  "alt": "A man and a woman in grey shirts pointing fingers at each other"
+ },
+ {
+  "file": "after-7.jpg",
+  "photographer": "Vitaly Gariev",
+  "page": "https://unsplash.com/photos/woman-analyzes-sticky-notes-on-glass-jfYazFxTqTQ",
+  "alt": "Woman analyzes sticky notes on glass"
+ },
+ {
+  "file": "before-8.jpg",
+  "photographer": "Vitaly Gariev",
+  "page": "https://unsplash.com/photos/man-carrying-box-of-belongings-in-modern-office-J-tNLcS-2aI",
+  "alt": "Man carrying box of belongings in modern office"
+ },
+ {
+  "file": "after-8.jpg",
+  "photographer": "Vitaly Gariev",
+  "page": "https://unsplash.com/photos/diverse-team-celebrating-success-at-office-desk-jPLvaZ06uy0",
+  "alt": "Diverse team celebrating success at office desk"
+ },
+ {
+  "file": "../retreat.jpg",
+  "photographer": "sayan Nath",
+  "page": "https://unsplash.com/photos/group-of-friends-celebrating-on-a-hilltop-atop-a-hill-6rc4EBo47fU",
+  "alt": "Group of friends celebrating on a hilltop atop a hill"
+ }
+]
