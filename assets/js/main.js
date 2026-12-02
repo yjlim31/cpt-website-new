@@ -166,7 +166,7 @@
   });
 
   /* ---------- clip-path sections grow in ---------- */
-  ['.impact', '.hall', '.final'].forEach(sel => {
+  ['.impact', '.final'].forEach(sel => {
     gsap.fromTo(sel, { clipPath: 'inset(6% 4% 6% 4% round 60px)' }, { clipPath: 'inset(0% 0% 0% 0% round 40px)', ease: 'none', scrollTrigger: { trigger: sel, start: 'top 95%', end: 'top 35%', scrub: true } });
   });
 
