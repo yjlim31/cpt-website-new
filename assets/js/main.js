@@ -111,7 +111,7 @@
           n.textContent.split(/(\s+)/).forEach(part => {
             if (!part) return;
             if (/^\s+$/.test(part)) { frag.append(part); return; }
-            const o = document.createElement('span'); o.style.cssText = 'display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em';
+            const o = document.createElement('span'); o.style.cssText = 'display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.22em;margin-bottom:-.22em';
             const i = document.createElement('span'); i.className = 'w'; i.style.display = 'inline-block'; i.textContent = part;
             o.append(i); frag.append(o);
           });
