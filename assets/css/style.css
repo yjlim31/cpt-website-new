@@ -604,3 +604,7 @@ footer{padding:90px 0 30px;background:#fff}
 .hero-top .trust b{color:#fff}
 .hero-top .trust .t-award b{color:#f3d27a}
 @media (max-width:700px){.hero-top{padding:120px 0 70px}.hero-top .hero-motto{font-size:20px;white-space:nowrap}.hero-top .hero-motto i{width:16px}}
+
+.lead-hook{font-size:clamp(22px,2vw,28px)!important;font-weight:700;line-height:1.35;color:var(--ink)!important}
+.lead-hook b{color:var(--royal)}
+.intro .lead b{color:var(--ink)}
