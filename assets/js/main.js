@@ -90,7 +90,6 @@
       document.querySelectorAll('.orb').forEach(o => gsap.to(o, { x: dx * 40 * o.dataset.depth, y: (e.clientY / innerHeight - 0.5) * 30 * o.dataset.depth, duration: 1.5, ease: 'power3.out', overwrite: 'auto' }));
     });
   }
-  gsap.to('.hero-words', { yPercent: -30, opacity: 0.3, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* rotating word */
   const words = [...document.querySelectorAll('.rotator span')];
