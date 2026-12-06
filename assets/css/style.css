@@ -691,3 +691,42 @@ footer{padding:90px 0 30px;background:#fff}
 .tb-cta{margin-bottom:60px}
 @media (max-width:1000px){.pp-grid,.how-steps,.how-facts{grid-template-columns:1fr 1fr}.prog-body{grid-template-columns:1fr}.how-facts div:nth-child(2){border-right:0}}
 @media (max-width:640px){.pp-grid{grid-template-columns:1fr 1fr;gap:12px}.pp-card>div{padding:16px 14px 18px}.pp-card p{display:none}.prog-gallery{grid-template-columns:1fr 1fr}.prog-gallery figure:first-child{grid-column:1/-1}.prog-gallery img{height:200px}.how-steps,.how-facts{grid-template-columns:1fr}.how-facts div{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}.hrd-strip-sec{margin-top:-40px}}
+
+/* ================= SUB PAGE: LEADERSHIP EXPEDITION ================= */
+.alt-bg{background:var(--ice)}
+.why-exp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.why-collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:clamp(380px,40vw,540px)}
+.why-collage figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 30px 50px -35px rgba(10,26,74,.6)}
+.why-collage img{width:100%;height:100%;object-fit:cover}
+.why-collage .wc2{grid-row:1/3;grid-column:2}
+.exp-rows{display:grid;gap:clamp(60px,8vw,110px);margin-top:60px}
+.exp-row{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;scroll-margin-top:110px}
+.exp-row.flip .exp-media{order:2}
+.exp-media{position:relative;padding:0 0 60px 0}
+.exp-media figure{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -35px rgba(10,26,74,.6)}
+.exp-media img{display:block;width:100%;object-fit:cover}
+.em1{width:86%}.em1 img{aspect-ratio:4/3}
+.em2{position:absolute;right:0;bottom:0;width:44%;border:6px solid #fff}.em2 img{aspect-ratio:1}
+.exp-row.flip .em1{margin-left:auto}.exp-row.flip .em2{right:auto;left:0}
+.exp-no{font-size:clamp(56px,6vw,84px);font-weight:800;line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px var(--royal)}
+.exp-copy h3{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.03em;line-height:1.05;margin-top:12px}
+.exp-tag{font-size:clamp(18px,1.5vw,21px);font-weight:700;color:var(--royal);margin:8px 0 14px}
+.exp-copy>p:not(.exp-tag){color:#36405f;font-size:clamp(16px,1.3vw,18px);line-height:1.65}
+.oc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.oc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.oc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -40px rgba(22,70,200,.55)}
+.oc b{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--ink);color:var(--lime);font-size:17px;margin-bottom:18px}
+.oc h3{font-size:24px;letter-spacing:-.02em;margin-bottom:6px}
+.oc p{color:var(--muted);font-size:16px}
+.timeline{list-style:none;position:relative;margin-top:50px;display:grid;gap:18px}
+.timeline::before{content:"";position:absolute;left:150px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--royal),var(--lime))}
+.timeline li{position:relative;display:grid;grid-template-columns:150px 1fr;gap:36px;align-items:start}
+.timeline li::before{content:"";position:absolute;left:144px;top:18px;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--royal)}
+.tl-when{padding-top:10px;text-align:right;font-weight:600;color:var(--muted);font-size:15px;padding-right:10px}
+.tl-when b{display:block;color:var(--royal);font-size:18px}
+.timeline li>div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 24px}
+.timeline h3{font-size:22px;letter-spacing:-.02em}
+.timeline p{color:var(--muted);margin-top:4px}
+@media (max-width:1000px){.why-exp,.exp-row{grid-template-columns:1fr}.exp-row.flip .exp-media{order:0}.oc-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.oc-grid{grid-template-columns:1fr}.why-collage{height:420px}
+  .timeline::before{left:7px}.timeline li{grid-template-columns:1fr;gap:8px;padding-left:34px}.timeline li::before{left:1px}.tl-when{text-align:left;padding:0}}
