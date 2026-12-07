@@ -754,3 +754,8 @@ footer{padding:90px 0 30px;background:#fff}
 .dt-sibs{grid-template-columns:repeat(3,1fr)}
 @media (max-width:1000px){.dt-intro{grid-template-columns:1fr}}
 @media (max-width:640px){.dt-facts{grid-template-columns:1fr}.dt-gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}.dt-gallery figure:first-child{grid-column:1/-1;grid-row:auto}.dt-gallery figure:nth-child(4){grid-column:auto}.dt-sibs{grid-template-columns:1fr}}
+
+/* ================= CORPORATE TRAINING ================= */
+@media (min-width:1001px){.pp-grid.pp-5{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:1000px){.pp-grid.pp-5 .pp-card:first-child{grid-column:1/-1}}
+.trust a.t-award{color:inherit;text-decoration:none}
