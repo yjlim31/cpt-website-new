@@ -423,7 +423,7 @@ section{position:relative}
 .g-summary small{display:block;color:var(--muted);font-weight:600}
 .bubbles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
 .bubble{position:relative;background:#fff;color:var(--ink);border-radius:24px;padding:34px 30px 30px;border:1px solid var(--line);display:flex;flex-direction:column;gap:18px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.bubble:hover{transform:translateY(-6px);box-shadow:0 30px 60px -35px rgba(10,26,74,.45)}
+.bubble:hover{box-shadow:0 30px 60px -35px rgba(10,26,74,.45)}
 .bubble::before{content:"“";position:absolute;right:26px;top:6px;font-size:110px;line-height:1;font-weight:700;color:var(--lime)}
 
 .bubble:nth-child(2){background:var(--royal);color:#fff;border-color:var(--royal)}.bubble:nth-child(2) .who,.bubble:nth-child(2) .who small{color:#d9e4ff}
@@ -772,3 +772,4 @@ footer{padding:90px 0 30px;background:#fff}
 .ci-ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .g-score{font-size:clamp(34px,3vw,44px);font-weight:700;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
 .rev-cta{max-width:640px;margin:36px auto 0;text-align:center;color:var(--muted);font-size:17px;line-height:1.6}
+.bubble:nth-child(2) .who i{color:var(--ink)}

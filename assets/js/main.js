@@ -203,7 +203,7 @@ document.getElementById('enquiry')?.addEventListener('submit', e => {
     'Team size: ' + f.get('size'), 'Preferred month: ' + (f.get('month') || '-'),
     'Message: ' + (f.get('message') || '-')
   ].join('\n');
-  const url = 'https://wa.me/60189503066?text=' + encodeURIComponent(msg);
+  const url = 'https://wa.me/60189708823?text=' + encodeURIComponent(msg);
   const btn = e.target.querySelector('button[type=submit]');
   let w = null; try { w = window.open(url, '_blank'); } catch (_) {}
   if (!w) { btn.outerHTML = '<a class="btn btn-primary full" href="' + url + '" target="_blank" rel="noopener">Tap to open WhatsApp <span class="ar">→</span></a>'; }
