@@ -588,7 +588,7 @@ footer{padding:90px 0 30px;background:#fff}
 /* hero: full-screen team building photo */
 .hero{padding-top:0}
 .hero-top{position:relative;min-height:100svh;display:flex;align-items:center;padding:150px 0 90px;overflow:hidden;color:#fff}
-.hero-bg{position:absolute;inset:0;background:url(../photos/rafting-2.jpg) center/cover no-repeat;animation:heroZoom 22s ease-in-out infinite alternate}
+.hero-bg{position:absolute;inset:0;background:url(../photos/real/hero-beach.webp) center/cover no-repeat;animation:heroZoom 22s ease-in-out infinite alternate}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,74,.55) 0%,rgba(10,26,74,.62) 55%,rgba(10,26,74,.86) 100%)}
 @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
 .hero-top .hero-copy{width:min(1240px,100% - 48px);margin:0 auto}
