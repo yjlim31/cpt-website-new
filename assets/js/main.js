@@ -164,11 +164,6 @@
     gsap.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  /* ---------- clip-path sections grow in ---------- */
-  ['.impact', '.final'].forEach(sel => {
-    gsap.fromTo(sel, { clipPath: 'inset(6% 4% 6% 4% round 60px)' }, { clipPath: 'inset(0% 0% 0% 0% round 40px)', ease: 'none', scrollTrigger: { trigger: sel, start: 'top 95%', end: 'top 35%', scrub: true } });
-  });
-
   /* ---------- AI network canvas ---------- */
   const cv = document.getElementById('aiCanvas');
   if (cv) {
@@ -192,39 +187,6 @@
       pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, 7); ctx.fill(); });
     });
   }
-
-  /* ---------- 3D tilt cards ---------- */
-  if (!isTouch) {
-    document.querySelectorAll('[data-tilt]').forEach(c => {
-      c.addEventListener('mousemove', e => {
-        const r = c.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        gsap.to(c, { rotateY: x * 14, rotateX: -y * 14, transformPerspective: 800, duration: .5, ease: 'power3.out' });
-      });
-      c.addEventListener('mouseleave', () => gsap.to(c, { rotateX: 0, rotateY: 0, duration: .8, ease: 'elastic.out(1,.5)' }));
-    });
-
-    /* magnetic buttons */
-    document.querySelectorAll('.magnetic').forEach(b => {
-      b.addEventListener('mousemove', e => {
-        const r = b.getBoundingClientRect();
-        gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .25, y: (e.clientY - r.top - r.height / 2) * .35, duration: .4, ease: 'power3.out' });
-      });
-      b.addEventListener('mouseleave', () => gsap.to(b, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1,.4)' }));
-    });
-
-    /* cursor dot */
-    const dot = document.querySelector('.cursor-dot');
-    const qx = gsap.quickTo(dot, 'x', { duration: .35, ease: 'power3' }), qy = gsap.quickTo(dot, 'y', { duration: .35, ease: 'power3' });
-    addEventListener('mousemove', e => { dot.style.opacity = 1; qx(e.clientX); qy(e.clientY); });
-    document.querySelectorAll('a,button,.mode,[data-tilt]').forEach(el => {
-      el.addEventListener('mouseenter', () => dot.classList.add('big'));
-      el.addEventListener('mouseleave', () => dot.classList.remove('big'));
-    });
-  }
-
-  /* ---------- big footer word ---------- */
-  gsap.from('.big-word', { yPercent: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
