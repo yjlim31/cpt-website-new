@@ -774,3 +774,4 @@ footer{padding:90px 0 30px;background:#fff}
 .rev-cta{max-width:640px;margin:36px auto 0;text-align:center;color:var(--muted);font-size:17px;line-height:1.6}
 .bubble:nth-child(2) .who i{color:var(--ink)}
 .prog-best a{color:var(--royal);text-decoration:underline;text-underline-offset:3px}
+.pp-grid.dt-sibs.dt-sibs1{grid-template-columns:minmax(0,440px);justify-content:center}
