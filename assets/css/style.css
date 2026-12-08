@@ -781,3 +781,10 @@ footer{padding:90px 0 30px;background:#fff}
 .dt-sibs .pp-card>div{padding:28px 26px 30px}
 .dt-sibs .pp-card h3::after{content:" →";color:var(--lime)}
 @media (max-width:640px){.dt-sibs .pp-card{min-height:0}.dt-sibs .pp-card p{display:block}}
+.pcards.pcards-2{grid-template-columns:repeat(2,1fr)}
+.pcards.pcards-2 .pcard{aspect-ratio:5/4}
+@media (max-width:1100px){.pcards.pcards-2 .pcard:last-child{grid-column:auto;aspect-ratio:4/5}}
+@media (min-width:1001px){.pp-grid.pp-6{grid-template-columns:repeat(3,1fr)}.pp-grid.pp-6 .pp-card{aspect-ratio:4/3}}
+@media (max-width:1000px) and (min-width:641px){.pp-grid.pp-6{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1001px){.dt-sibs.dt-sibs5{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:1000px) and (min-width:641px){.dt-sibs.dt-sibs5{grid-template-columns:1fr 1fr}}
