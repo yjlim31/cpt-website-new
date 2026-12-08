@@ -799,3 +799,5 @@ footer{padding:90px 0 30px;background:#fff}
 .who-facts dt{font-size:13px;font-weight:600;color:var(--muted)}
 .who-facts dd{margin:2px 0 0;font-size:16.5px;font-weight:600;color:var(--ink)}
 @media (max-width:640px){.who-facts{grid-template-columns:1fr}}
+.drop .drop-label{display:block;padding:14px 24px 6px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--royal)}
+.nav.open .drop .drop-label{padding:10px 10px 4px}
