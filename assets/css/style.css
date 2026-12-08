@@ -775,3 +775,9 @@ footer{padding:90px 0 30px;background:#fff}
 .bubble:nth-child(odd) .who i{color:var(--ink)}
 .prog-best a{color:var(--royal);text-decoration:underline;text-underline-offset:3px}
 .pp-grid.dt-sibs.dt-sibs1{grid-template-columns:minmax(0,440px);justify-content:center}
+.dt-sibs .pp-card{aspect-ratio:auto;min-height:200px;background:var(--royal);transition:background .3s var(--ease),transform .3s var(--ease)}
+.dt-sibs .pp-card::after{display:none}
+.dt-sibs .pp-card:hover{background:#0f3fc4;transform:translateY(-3px)}
+.dt-sibs .pp-card>div{padding:28px 26px 30px}
+.dt-sibs .pp-card h3::after{content:" →";color:var(--lime)}
+@media (max-width:640px){.dt-sibs .pp-card{min-height:0}.dt-sibs .pp-card p{display:block}}
