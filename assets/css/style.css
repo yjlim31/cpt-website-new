@@ -937,3 +937,9 @@ h1,h2,h3,h4{font-weight:600}
 .dt-gallery.dt-gallery-2 figure:first-child{grid-row:auto;grid-column:auto}
 @media (max-width:640px){.dt-gallery.dt-gallery-2{grid-template-columns:1fr;grid-template-rows:220px 220px}}
 .hall-layouts + .dt-gallery-sec{padding-top:clamp(48px,6vw,80px)}
+/* Headline font: Fredoka (playful, rounded) */
+@font-face{font-family:"Fredoka";src:url(../fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+h1,h2,h3,h4,.hero-motto,.sub,.rn,.mini-stats b,.fact b,.who-vm dd,.dt-facts b{font-family:"Fredoka","Jakarta",system-ui,sans-serif;letter-spacing:0}
+h1,h2{font-weight:600}
+.hero h1{font-weight:700}
+.sub{font-weight:500}
