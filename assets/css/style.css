@@ -967,8 +967,16 @@ h3,h4{font-weight:600}
 .member-ph{aspect-ratio:423/487;display:grid;place-items:center;background:linear-gradient(160deg,var(--ice),#cfe0fb)}
 .member-ph span{width:42%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--royal);font-family:"Poppins","Jakarta",sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,40px);box-shadow:0 14px 30px -18px rgba(10,26,74,.45)}
 /* Who we are: vision & mission card */
-.who-media figure{aspect-ratio:3/2}
-.who-media figure img{object-position:50% 88%}
+.who-brand{position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:24px;padding:clamp(28px,3.4vw,44px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(140deg,#1d56e0 0%,var(--royal) 45%,#0f2f8f 100%);box-shadow:0 24px 48px -30px rgba(10,26,74,.5)}
+.wb-logo{position:relative;z-index:1;align-self:flex-start;background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 12px 24px -16px rgba(10,26,74,.6)}
+.wb-logo img{display:block;height:clamp(40px,3.6vw,52px);width:auto}
+.wb-motto{position:relative;z-index:1;margin:0 0 clamp(24px,3vw,40px);font-family:"Poppins","Jakarta",sans-serif;font-weight:700;font-size:clamp(36px,4.2vw,60px);line-height:1.04;letter-spacing:-.02em;color:#fff}
+.wb-motto em{font-style:normal;color:var(--lime)}
+.wb-ring{position:absolute;border-radius:50%;border:2px solid rgba(218,227,90,.55)}
+.wb-r1{width:62%;aspect-ratio:1;right:-18%;top:-30%}
+.wb-r2{width:38%;aspect-ratio:1;right:-2%;top:-6%;border-color:rgba(255,255,255,.22);border-width:1px}
+.wb-dots{position:absolute;right:5%;top:8%;width:22%;height:30%;background-image:radial-gradient(rgba(255,255,255,.28) 1.6px,transparent 1.8px);background-size:16px 16px}
+@media (max-width:640px){.who-brand{aspect-ratio:4/3}}
 .who-vm{grid-template-columns:1fr;gap:0;margin:-36px 28px 0;padding:8px 40px;background:var(--ink);border:0;border-radius:22px;box-shadow:0 30px 60px -30px rgba(10,26,74,.65);overflow:hidden}
 .who-vm div{position:relative;border-left:0;padding:28px 0 28px 0}
 .who-vm div+div{border-top:1px solid rgba(255,255,255,.14)}
