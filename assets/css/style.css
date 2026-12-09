@@ -959,3 +959,6 @@ h3,h4{font-weight:600}
 .mnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .mnav:hover{background:var(--royal);color:#fff;transform:translateY(-2px)}
 .mnav:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+/* team members without a photo yet */
+.member-ph{aspect-ratio:423/487;display:grid;place-items:center;background:linear-gradient(160deg,var(--ice),#cfe0fb)}
+.member-ph span{width:42%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--royal);font-family:"Poppins","Jakarta",sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,40px);box-shadow:0 14px 30px -18px rgba(10,26,74,.45)}
