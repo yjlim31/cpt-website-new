@@ -991,3 +991,6 @@ h3,h4{font-weight:600}
 .who-card.who-og::after{display:block}
 .who-card.who-og dl{margin-top:36px;padding-top:30px;border-top:1px solid rgba(255,255,255,.18);gap:22px}
 .who-card.who-og blockquote{margin:0}
+.how-ctas{justify-content:center;margin-top:40px}
+.btn-outline.btn-ink{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-outline.btn-ink:hover{background:var(--ink);color:#fff}
