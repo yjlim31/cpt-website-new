@@ -877,3 +877,13 @@ h1,h2,h3,h4{font-weight:600}
 .award-link{background:#e8c25e}
 .award-link:hover{background:#f0cf74;filter:none}
 .award-year{display:none}
+/* who we are: photo + vision/mission */
+.who-media{position:relative;align-self:center}
+.who-media figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 24px 48px -32px rgba(10,26,74,.35)}
+.who-media img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+.who-vm{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:-56px 24px 0;padding:24px 28px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 36px -24px rgba(10,26,74,.3)}
+.who-vm div{border-left:3px solid var(--lime);padding-left:14px}
+.who-vm dt{font-size:13px;font-weight:600;color:var(--royal);margin-bottom:6px}
+.who-vm dd{margin:0;font-size:17px;line-height:1.4;font-weight:600;color:var(--ink)}
+@media (max-width:640px){.who-vm{grid-template-columns:1fr;margin:-40px 12px 0;padding:20px}}
+@media (max-width:1100px){.intro .who-media{order:2;max-width:640px}}
