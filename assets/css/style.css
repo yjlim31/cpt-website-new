@@ -836,3 +836,16 @@ footer{padding:90px 0 30px;background:#fff}
 .drop a.drop-sub+a.drop-head{margin-top:6px;border-top:1px solid var(--line)}
 @media (max-width:640px){.pp-grid.dt-sibs.dt-sibs2{grid-template-columns:1fr}}
 @media (min-width:641px){.pp-grid.pp-grid3{grid-template-columns:repeat(3,1fr)}}
+
+/* FAQ + trainer line */
+.faq-list{max-width:920px;margin-top:40px;display:grid;gap:12px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 24px;font-size:18px;font-weight:600;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--royal);color:#fff;font-size:20px;line-height:1;transition:transform .25s var(--ease)}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item summary:focus-visible{outline:2px solid var(--royal);outline-offset:-2px}
+.faq-item p{padding:0 24px 22px;margin:0;font-size:16.5px;line-height:1.65;color:var(--muted,#4a5578)}
+.trainer-line{margin:-4px 0 16px;font-size:16px;color:var(--ink)}
+.trainer-line a{color:var(--royal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.faq-item summary{font-size:16.5px;padding:18px}.faq-item p{padding:0 18px 18px}}
