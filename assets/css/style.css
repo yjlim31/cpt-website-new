@@ -962,3 +962,25 @@ h3,h4{font-weight:600}
 /* team members without a photo yet */
 .member-ph{aspect-ratio:423/487;display:grid;place-items:center;background:linear-gradient(160deg,var(--ice),#cfe0fb)}
 .member-ph span{width:42%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--royal);font-family:"Poppins","Jakarta",sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,40px);box-shadow:0 14px 30px -18px rgba(10,26,74,.45)}
+/* Who we are: "every dream needs a team" illustration */
+.who-media figure.dream-fig{background:#0b1a4a}
+.dream-art{display:block;width:100%;height:100%}
+.dream-art .head{fill:#fff;stroke:none}
+.dream-art .st{animation:dTw 4s ease-in-out infinite}
+@keyframes dTw{0%,100%{opacity:.25}50%{opacity:1}}
+.dream-art .waves path{animation:dWave 6s linear infinite}
+.dream-art .waves .w2{animation-duration:9s;opacity:.6}
+@keyframes dWave{to{transform:translateX(-60px)}}
+.dream-art .beam{transform-origin:500px 128px;animation:dBeam 7s ease-in-out infinite alternate}
+@keyframes dBeam{0%{transform:rotate(-7deg);opacity:.75}100%{transform:rotate(9deg);opacity:1}}
+.dream-art .glow{transform-origin:500px 127px;animation:dGlow 2.4s ease-in-out infinite alternate}
+@keyframes dGlow{from{transform:scale(.85);opacity:.7}to{transform:scale(1.1);opacity:1}}
+.dream-art .trail{animation:dTrail 1.4s linear infinite}
+@keyframes dTrail{to{stroke-dashoffset:-28}}
+.dream-art .bob{animation:dBob .44s ease-in-out infinite alternate}
+@keyframes dBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.dream-art .leg{transform-origin:3px -13px;animation:dLeg .44s ease-in-out infinite alternate}
+.dream-art .leg-b{animation-direction:alternate-reverse}
+@keyframes dLeg{from{transform:rotate(-28deg)}to{transform:rotate(26deg)}}
+.dream-art .arm-swing{transform-origin:0 -27px;animation:dLeg .44s ease-in-out infinite alternate-reverse}
+@media (prefers-reduced-motion:reduce){.dream-art *{animation:none!important}}
