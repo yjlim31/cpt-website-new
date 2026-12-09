@@ -998,3 +998,5 @@ h3,h4{font-weight:600}
 .socials a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ice);color:var(--royal);transition:background .2s,color .2s}
 .socials a:hover{background:var(--royal);color:#fff}
 .socials svg{width:20px;height:20px;fill:currentColor}
+.socials a.soc-alt{background:var(--lime);color:var(--ink)}
+.socials a.soc-alt:hover{background:var(--ink);color:var(--lime)}
