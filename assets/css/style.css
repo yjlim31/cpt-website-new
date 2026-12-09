@@ -849,3 +849,24 @@ footer{padding:90px 0 30px;background:#fff}
 .trainer-line{margin:-4px 0 16px;font-size:16px;color:var(--ink)}
 .trainer-line a{color:var(--royal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.faq-item summary{font-size:16.5px;padding:18px}.faq-item p{padding:0 18px 18px}}
+
+/* ================= polish pass: quieter chrome ================= */
+:root{--grad:var(--royal)}
+h1,h2,h3,h4{font-weight:600}
+.hero h1{font-weight:700}
+.h-lg{font-size:clamp(34px,4.4vw,62px)}
+.h-xl{font-size:clamp(40px,5.8vw,88px)}
+.sub{font-size:clamp(18px,1.6vw,22px);font-weight:500;letter-spacing:0}
+.nav-cta{background:var(--royal);box-shadow:none;font-weight:600;font-size:17px;padding:16px 30px}
+.nav-cta:hover{background:#0f3fc4;filter:none}
+.who-card{background:var(--royal);box-shadow:0 24px 48px -32px rgba(10,26,74,.45)}
+.who-card dd{font-size:clamp(20px,1.8vw,26px)}
+.final{background:var(--royal)}
+.final .rays{display:none}
+.bubble:nth-child(odd){background:#fff;color:var(--ink);border-color:var(--line)}
+.bubble:nth-child(odd) .who,.bubble:nth-child(odd) .who small{color:var(--muted)}
+.hero-top .hero-motto{font-size:clamp(20px,2vw,28px);font-weight:600}
+.reason{margin-bottom:14px}
+.who-card::after{display:none}
+.who-card dl{margin-top:8px;padding-top:0;border-top:0;gap:28px}
+.clients{padding-top:clamp(72px,8vw,120px)!important}

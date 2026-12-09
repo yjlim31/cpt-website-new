@@ -45,7 +45,7 @@
     return { el, dir: parseFloat(el.dataset.marquee), x: 0 };
   });
   let boost = 0;
-  if (lenis) lenis.on('scroll', e => { boost = Math.min(Math.abs(e.velocity) * 0.6, 14); });
+  // marquee speed stays constant
 
   gsap.ticker.add(() => {
     if (reduce) return;
@@ -118,17 +118,14 @@
         } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
       });
     };
-    walk(h);
-    gsap.from(h.querySelectorAll('.w'), {
-      yPercent: 110, rotate: 4, duration: 1.1, ease: 'expo.out', stagger: 0.04,
-      scrollTrigger: { trigger: h, start: 'top 85%' }
-    });
+    gsap.fromTo(h, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power2.out',
+      scrollTrigger: { trigger: h, start: 'top 92%' } });
   });
 
   /* ---------- generic reveal ---------- */
   ScrollTrigger.batch('[data-reveal]', {
-    start: 'top 88%',
-    onEnter: els => gsap.fromTo(els, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.08, overwrite: true })
+    start: 'top 94%',
+    onEnter: els => gsap.fromTo(els, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power2.out', stagger: 0.06, overwrite: true })
   });
   gsap.set('[data-reveal]', { opacity: 0 });
 
