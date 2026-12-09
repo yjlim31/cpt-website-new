@@ -945,3 +945,17 @@ h1,h2,h3,h4,.hero-motto,.sub,.rn,.mini-stats b,.fact b,.who-vm dd,.dt-facts b{fo
 h1,h2{font-weight:700}
 h3,h4{font-weight:600}
 .sub{font-weight:500}
+.member .cap .creds{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.member .cap .creds li{position:relative;padding-left:14px;color:var(--muted);font-size:13px;font-weight:600;line-height:1.35}
+.member .cap .creds li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--lime)}
+@media (max-width:700px){.member .cap .creds li{font-size:12px}}
+.who-photo img{object-position:50% 50%}
+/* moments: manual browse */
+.moment-row{touch-action:pan-y;cursor:grab;user-select:none}
+.moment-row:active{cursor:grabbing}
+.moment img{-webkit-user-drag:none;pointer-events:none}
+.moment-nav{display:flex;justify-content:center;gap:12px;margin-top:32px}
+.mnav{width:52px;height:52px;border-radius:50%;border:1px solid rgba(22,70,200,.2);background:#fff;color:var(--royal);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -16px rgba(10,26,74,.5);transition:background .2s,color .2s,transform .2s}
+.mnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mnav:hover{background:var(--royal);color:#fff;transform:translateY(-2px)}
+.mnav:focus-visible{outline:3px solid var(--lime);outline-offset:3px}

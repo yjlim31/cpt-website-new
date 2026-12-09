@@ -47,14 +47,34 @@
   let boost = 0;
   // marquee speed stays constant
 
+  /* manual browsing for the moments row: arrows, drag/swipe, pause on hover */
+  const mt = document.querySelector('.moment-track');
+  const mm = mt && marquees.find(m => m.el === mt);
+  if (mm) {
+    mm.nudge = 0; mm.hold = 0; mm.hover = false;
+    const step = () => { const f = mt.querySelector('.moment'); return f ? f.getBoundingClientRect().width + 20 : 300; };
+    document.querySelectorAll('.mnav').forEach(b => b.addEventListener('click', () => {
+      mm.nudge -= parseFloat(b.dataset.dir) * step(); mm.hold = performance.now() + 6000;
+    }));
+    const row = mt.parentElement;
+    row.addEventListener('mouseenter', () => { mm.hover = true; });
+    row.addEventListener('mouseleave', () => { mm.hover = false; });
+    let dragX = null;
+    row.addEventListener('pointerdown', e => { dragX = e.clientX; mm.hold = Infinity; row.setPointerCapture(e.pointerId); });
+    row.addEventListener('pointermove', e => { if (dragX === null) return; mm.x += e.clientX - dragX; dragX = e.clientX; });
+    const end = () => { if (dragX === null) return; dragX = null; mm.hold = performance.now() + 4000; };
+    row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
+  }
+
   gsap.ticker.add(() => {
-    if (reduce) return;
     boost *= 0.92;
     marquees.forEach(m => {
       const w = m.el.scrollWidth / 2;
-      m.x += m.dir * (1 + boost);
-      if (m.dir < 0 && m.x <= -w) m.x += w;
-      if (m.dir > 0 && m.x >= 0) m.x -= w;
+      if (m.nudge) { const d = m.nudge * 0.14; m.x += d; m.nudge -= d; if (Math.abs(m.nudge) < 0.5) { m.x += m.nudge; m.nudge = 0; } }
+      const paused = reduce || m.hover || (m.hold && performance.now() < m.hold);
+      if (!paused) m.x += m.dir * (1 + boost);
+      while (m.x <= -w) m.x += w;
+      while (m.x > 0) m.x -= w;
       m.el.style.transform = `translateX(${m.x}px)`;
     });
   });
