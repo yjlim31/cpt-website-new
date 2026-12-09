@@ -924,3 +924,12 @@ h1,h2,h3,h4{font-weight:600}
 @media (max-width:900px){.why-head{grid-template-columns:1fr;align-items:start}}
 .why-head{border-bottom:0;padding-bottom:0}
 @media (max-width:640px){.why-index a{gap:12px;padding:16px 2px}.why-index a span{width:32px}}
+/* Hall rental layouts */
+.layout-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,32px);margin-top:clamp(32px,4vw,48px)}
+.layout-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 40px -32px rgba(10,26,74,.35)}
+.layout-card img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
+.layout-card figcaption{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline;padding:20px 24px 24px}
+.layout-card b{font-size:clamp(19px,1.6vw,22px);font-weight:700;color:var(--ink)}
+.layout-card span{font-size:15px;font-weight:700;color:var(--royal);background:var(--ice);border:1px solid rgba(22,70,200,.14);border-radius:999px;padding:4px 12px}
+.layout-card small{grid-column:1/-1;font-size:15px;line-height:1.5;color:var(--muted)}
+@media (max-width:760px){.layout-grid{grid-template-columns:1fr}}
