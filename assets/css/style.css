@@ -1000,3 +1000,32 @@ h3,h4{font-weight:600}
 .socials svg{width:20px;height:20px;fill:currentColor}
 .socials a.soc-alt{background:var(--lime);color:var(--ink)}
 .socials a.soc-alt:hover{background:var(--ink);color:var(--lime)}
+/* Who we are: team cursors animation card */
+.who-card.tc-card{padding:0;border-radius:32px;background:radial-gradient(circle at 85% 8%,#2a52c9 0%,#0a1a4a 62%);box-shadow:0 40px 80px -40px rgba(10,26,74,.7)}
+.who-card.tc-card::after{display:none}
+.tc-vp{position:relative;width:100%;aspect-ratio:640/735;overflow:hidden}
+.tc-stage{position:absolute;left:0;top:0;width:640px;height:735px;transform-origin:0 0}
+.tc-phase{position:absolute;left:40px;top:26px;z-index:7;display:flex;align-items:center;gap:10px;font:600 16px/1 "Poppins",sans-serif;color:var(--ink);background:#fff;border-radius:999px;padding:6px 16px 6px 6px;box-shadow:0 10px 24px -14px rgba(0,0,0,.6);transition:opacity .5s,background .4s,color .4s}
+.tc-phase b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffe0dd;color:#c0392b;font-size:14px}
+.tc-phase.ok b{background:var(--lime);color:var(--ink)}
+.tc-done .tc-phase{opacity:0}
+.tc-full{position:absolute;left:40px;top:78px;width:560px;height:420px;border-radius:18px;object-fit:cover;opacity:0;transition:opacity .4s}
+.tc-slot{position:absolute;border:2px dashed rgba(255,255,255,.22);border-radius:10px;opacity:0;transition:opacity .6s}
+.tc-slots .tc-slot{opacity:1}
+.tc-tile{position:absolute;left:0;top:0;width:140px;height:140px;border-radius:10px;background-image:url(../photos/real/every-dream-team.webp);background-size:560px 420px;box-shadow:0 10px 20px -10px rgba(0,0,0,.6);outline:3px solid transparent;will-change:transform;z-index:2}
+.tc-tile.held{z-index:4;box-shadow:0 22px 34px -14px rgba(0,0,0,.7)}
+.tc-tile.placed{box-shadow:none}
+.tc-done .tc-full{opacity:1;box-shadow:0 0 0 4px var(--lime),0 24px 48px -24px rgba(0,0,0,.7)}
+.tc-done .tc-tile{opacity:0;transition:opacity .4s .3s}
+.tc-cur{position:absolute;left:0;top:0;z-index:6;pointer-events:none;will-change:transform;transition:opacity .6s}
+.tc-cur svg{width:26px;height:26px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.tc-cur span{position:absolute;left:19px;top:21px;white-space:nowrap;color:#fff;font:600 14px/1 "Poppins",sans-serif;padding:5px 10px;border-radius:999px}
+.tc-vm{position:absolute;left:40px;top:530px;width:560px;margin:0;display:grid;gap:22px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);opacity:0;transform:translateY(16px);transition:opacity .8s .3s,transform .8s .3s}
+.tc-vm dt{font:600 15px/1.2 "Poppins",sans-serif;color:#b9c8f0;margin-bottom:6px}
+.tc-vm dd{margin:0;font:700 26px/1.22 "Poppins",sans-serif;letter-spacing:-.015em;color:#fff}
+.tc-vm div+div dd{color:var(--lime)}
+.tc-done .tc-vm{opacity:1;transform:none}
+.tc-replay{position:absolute;right:16px;top:14px;z-index:8;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .4s,background .2s}
+.tc-replay svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tc-replay:hover{background:var(--lime);color:var(--ink)}
+.tc-card.tc-ended .tc-replay{opacity:1}
