@@ -1029,3 +1029,7 @@ h3,h4{font-weight:600}
 .tc-replay svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tc-replay:hover{background:var(--lime);color:var(--ink)}
 .tc-card.tc-ended .tc-replay{opacity:1}
+/* Team game */
+.game-sec{padding:0 0 clamp(70px,8vw,120px)}
+.game-frame{display:block;width:100%;max-width:860px;height:600px;margin:0 auto;border:0;background:transparent}
+#team-building{padding-bottom:clamp(50px,6vw,80px)}

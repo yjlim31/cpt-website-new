@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team Trail</title>
+<meta name="claude:search" content="A 45-second solo team building game. The player runs an outdoor trail of challenges such as a wall, a heavy log, a river and a spider web, each needing a set number of people, so they must gather teammates along the way and dodge Ego, Blame and Gossip, which split the team. Side-scrolling lane runner with cartoon teammates on a green field.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: upbeat, outdoorsy, a little cheeky
+   IDEA: a team building trail day; every station needs more hands than one
+   PICTURE: the field itself, a running line of teammates meeting obstacles
+   COLOUR and TYPE: CPT ink navy, royal, lime, field greens; Poppins
+   LAYOUT: one housing up to 820px, 640x400 stage scaled to fit */
+:root{color-scheme:light;--bg:light-dark(#eaf3fd,#06102e);--ink:#0a1a4a;--royal:#1646c8;--lime:#dae35a;--mut:#9fb2de}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:transparent;color:#fff;font:16px/1.5 Poppins,system-ui,sans-serif;display:grid;justify-items:center;padding:0;overflow:hidden}
+.box{width:min(820px,100%);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 85% 0%,#2a52c9 0%,#0a1a4a 60%);border-radius:28px;padding:clamp(12px,2.5vw,24px);position:relative;overflow:hidden;box-shadow:none;min-height:520px}
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.hud h1{font-size:19px;margin:0;font-weight:700;flex:1;white-space:nowrap}
+.pill{background:rgba(255,255,255,.1);border-radius:999px;padding:5px 13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.pill b{color:var(--lime)}
+.pill svg{width:16px;height:16px;stroke:var(--lime);fill:none;stroke-width:2.2;stroke-linecap:round}
+.vp{position:relative;width:100%;aspect-ratio:640/400;border-radius:18px;overflow:hidden;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+.st{position:absolute;left:0;top:0;width:640px;height:400px;transform-origin:0 0;overflow:hidden;background:linear-gradient(#7fb6f5,#bfe0ff 96px,#57b45f 96px)}
+.hill{position:absolute;left:0;top:44px;width:1280px;height:56px;background-repeat:repeat-x}
+.lane{position:absolute;left:0;width:100%;height:90px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 60px,rgba(255,255,255,.07) 60px 120px)}
+.lane.l0{top:105px;background-color:#4fa957}.lane.l1{top:195px;background-color:#5cb964}.lane.l2{top:285px;background-color:#4fa957}
+.dirt{position:absolute;left:0;right:0;top:375px;height:25px;background:#3d8a45}
+.it{position:absolute;left:0;top:0;will-change:transform}
+.ch{width:44px;height:70px;margin:-50px 0 0 -22px;position:relative}
+.ch .face{width:44px;height:44px;display:block;position:relative;z-index:2}
+.ch .bod{position:absolute;left:9px;top:38px;width:26px;height:20px;border-radius:12px 12px 6px 6px;background:var(--c)}
+.ch .lg{position:absolute;top:55px;width:7px;height:13px;border-radius:3px;background:#0a1a4a}
+.ch .lg.a{left:13px}.ch .lg.b{left:24px}
+.run .ch .lg.a{animation:la .32s infinite alternate}.run .ch .lg.b{animation:la .32s infinite alternate-reverse}
+@keyframes la{from{transform:rotate(25deg)}to{transform:rotate(-25deg)}}
+.run .ch .face{animation:bb .32s infinite alternate}
+@keyframes bb{to{transform:translateY(-3px)}}
+.me .face{filter:drop-shadow(0 0 0 #dae35a) drop-shadow(0 0 3px #dae35a)}
+.you{position:absolute;left:50%;top:-70px;transform:translateX(-50%);background:var(--lime);color:var(--ink);font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;white-space:nowrap}
+.walker .ch{animation:wave 1s ease-in-out infinite}
+@keyframes wave{50%{transform:translateY(-6px)}}
+.walker .tag{position:absolute;left:50%;top:-74px;transform:translateX(-50%);background:#fff;color:var(--ink);font-size:11px;font-weight:600;border-radius:6px;padding:0 6px;white-space:nowrap}
+.hop .ch{animation:hop .5s ease-out}
+@keyframes hop{40%{transform:translateY(-26px)}}
+.leave{transition:opacity .8s,transform .8s}
+.bad{width:74px;height:40px;margin:-20px 0 0 -37px;border-radius:20px;background:#2b1640;color:#ffb1c8;font-weight:700;font-size:15px;display:grid;place-items:center;box-shadow:0 4px 0 #160a24;border:2px solid #ff7aa2}
+.bad::after{content:"";position:absolute;left:18px;bottom:-9px;border:6px solid transparent;border-top-color:#ff7aa2}
+.ob{width:70px;height:280px;margin:0 0 0 -35px;top:100px}
+.ob svg{width:70px;height:280px;display:block}
+.need{position:absolute;left:50%;top:-50px;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:12px;padding:3px 10px 4px;text-align:center;white-space:nowrap;box-shadow:0 3px 0 rgba(10,26,74,.25)}
+.need b{display:block;font-size:12px;line-height:1.2}
+.need span{font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.need svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.ob.ready .need{background:var(--lime)}
+.ob.short .need span{color:#d23a6e}
+.ob.pass{opacity:.55}
+.ob.stuck svg{animation:sh .25s 6}
+@keyframes sh{50%{transform:translateX(5px)}}
+.fx{position:absolute;left:0;top:0;width:640px;text-align:center;pointer-events:none;z-index:9}
+.fx div{position:absolute;left:50%;top:4px;transform:translateX(-50%);background:rgba(10,26,74,.88);border-radius:14px;padding:5px 14px;font-weight:600;font-size:15px;white-space:nowrap;animation:fx 1.8s ease-out forwards}
+.fx div.good{color:var(--lime)}.fx div.no{color:#ffb1c8}
+@keyframes fx{0%{opacity:0;transform:translate(-50%,8px)}12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
+.hint{font-size:13px;color:var(--mut);margin:10px 0 0;text-align:center}
+.ov{position:absolute;inset:0;background:radial-gradient(circle at 85% 0%,#2a52c9 0%,#0a1a4a 60%);display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,44px);z-index:20;overflow:auto}
+.ov[hidden]{display:none}
+.ov h2{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.ov p{margin:0 0 16px;color:#d4ddf5;max-width:56ch}
+.cover{align-items:center;text-align:center;z-index:21}
+.cover h2{font-size:clamp(34px,7vw,56px);max-width:13ch}
+.cover p{font-size:18px}
+.crew{display:flex;justify-content:center;margin-bottom:22px}
+.crew .face{width:clamp(56px,11vw,80px);height:auto;margin:0 -7px;border:4px solid #0a1a4a;border-radius:50%;animation:wave 2.4s ease-in-out infinite}
+.crew .face:nth-child(2n){animation-delay:.4s}.crew .face:nth-child(3n){animation-delay:.8s}
+.crew .face.solo{margin-right:26px}
+.steps{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:12px;max-width:560px}
+.steps li{display:flex;gap:14px;align-items:center;color:#d4ddf5;font-size:15px}
+.steps b{color:#fff}
+.ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.ic svg{width:24px;height:24px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic .face{width:40px;height:40px}
+.ic.bd{background:#2b1640;color:#ffb1c8;font-size:11px;font-weight:700;border:2px solid #ff7aa2}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{appearance:none;border:0;font:600 16px Poppins,sans-serif;border-radius:999px;padding:13px 26px;cursor:pointer;background:var(--lime);color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.big{font-size:clamp(26px,5vw,36px);font-weight:700;line-height:1.1;margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.stats div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-size:22px;color:var(--lime)}
+.stats span{font-size:12px;color:var(--mut)}
+.endrow{display:flex;margin:4px 0 12px}
+.endrow .face{width:40px;height:40px;margin-right:-8px;border:3px solid #0a1a4a;border-radius:50%}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hud h1{font-size:16px}.box{min-height:560px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="box" id="box">
+  <div class="hud">
+    <h1>Team Trail</h1>
+    <span class="pill" id="time">0:45</span>
+    <span class="pill"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg><b id="tcount">1</b></span>
+    <span class="pill">Score <b id="score">0</b></span>
+  </div>
+  <div class="vp" id="vp"><div class="st" id="st">
+    <div class="hill" id="hill"></div>
+    <div class="lane l0"></div><div class="lane l1"></div><div class="lane l2"></div><div class="dirt"></div>
+    <div id="world"></div>
+    <div class="fx" id="fx"></div>
+  </div></div>
+  <p class="hint" id="hint">Tap a lane to move there, or use the arrow keys</p>
+
+  <div class="ov cover" id="cover">
+    <div class="crew" id="crew"></div>
+    <h2>Can you make it alone?</h2>
+    <p>Try our 45-second team challenge</p>
+    <div class="btns"><button class="btn" id="go">Let's try</button></div>
+  </div>
+
+  <div class="ov" id="intro" hidden>
+    <h2>How to play</h2>
+    <p>Run the trail and clear as many challenges as you can before time runs out.</p>
+    <ul class="steps" id="steps"></ul>
+    <div class="btns"><button class="btn" id="start">Start game</button></div>
+  </div>
+
+  <div class="ov" id="end" hidden>
+    <div class="endrow" id="endrow"></div>
+    <div class="big" id="etitle">You crossed the line together</div>
+    <p id="etext"></p>
+    <div class="stats" id="stats"></div>
+    <div class="btns">
+      <button class="btn" id="again">Play again</button>
+      <a class="btn o" href="https://wa.me/60189708823?text=Hi%20CPT%2C%20I%27d%20like%20to%20plan%20a%20team%20building%20day" target="_blank" rel="noopener">Plan a real team building day</a>
+    </div>
+  </div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const world=$('world'),st=$('st'),vp=$('vp');
+const K='#1b1b2a';
+const HAIR={
+short:`<path fill="HC" d="M20.5 29c-1-9 4-15 11.5-15s12.5 6 11.5 15c-2-4-6-7-11.5-7s-9.5 3-11.5 7z"/>`,
+bangs:`<path fill="HC" d="M20.5 30c0-9 5-14 11.5-14s11.5 5 11.5 14c-6 0-13-3-15-8-1 4-4 7-8 8z"/>`,
+bob:`<path fill="HC" d="M17 32c0-11 7-18 15-18s15 7 15 18v13H17z"/>`,
+long:`<path fill="HC" d="M16 32c0-11 7-19 16-19s16 8 16 19v26H16z"/>`,
+tud:`<path fill="HC" d="M12 66c0-14 7-22 20-22s20 8 20 22z"/><path fill="HC" d="M18 33c0-11 6-19 14-19s14 8 14 19v9c-3 5-8 7-14 7s-11-2-14-7z"/>`,
+tudf:`<path fill="HC" d="M21 28c2-6 6-9 11-9s9 3 11 9c-3-3-7-4-11-4s-8 1-11 4z"/>`};
+const GL=`<g fill="none" stroke="${K}" stroke-width="1.6"><circle cx="27.5" cy="32" r="3.6"/><circle cx="36.5" cy="32" r="3.6"/><path d="M31.1 32h1.8"/></g>`;
+const MO=`<path fill="${K}" d="M27.5 35.6q4.5-2.4 9 0q-4.5 1.6-9 0z"/>`;
+const PEOPLE=[
+{n:'You',c:'#dae35a',sk:'#c68a5e',back:'',front:'short',hc:K,x:''},
+{n:'Aina',c:'#4f7dff',sk:'#d9a07a',back:'tud',front:'tudf',hc:'#7a4b9e',x:''},
+{n:'Ravi',c:'#f08a3c',sk:'#8a5a3c',back:'',front:'short',hc:K,x:MO},
+{n:'Mei Ling',c:'#e2508a',sk:'#f2cfae',back:'bob',front:'bangs',hc:'#2a1d1a',x:''},
+{n:'Hafiz',c:'#1fb597',sk:'#b97c52',back:'',front:'short',hc:K,x:GL},
+{n:'Siti',c:'#f08a3c',sk:'#c98d66',back:'tud',front:'tudf',hc:'#1646c8',x:''},
+{n:'Jason',c:'#4f7dff',sk:'#f0c8a4',back:'',front:'short',hc:'#3a2a20',x:''},
+{n:'Priya',c:'#1fb597',sk:'#9a6444',back:'long',front:'bangs',hc:K,x:''},
+{n:'Wei Jie',c:'#e2508a',sk:'#efc6a0',back:'',front:'short',hc:K,x:GL}];
+let cid=0;
+function face(i,cls=''){const P=PEOPLE[i],id='cf'+(cid++),h=k=>k?HAIR[k].replaceAll('HC',P.hc):'';
+return `<svg class="face ${cls}" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath></defs><circle cx="32" cy="32" r="32" fill="${P.c}"/><g clip-path="url(#${id})"><g transform="translate(32 40) scale(1.2) translate(-32 -38)"><rect x="27" y="38" width="10" height="12" fill="${P.sk}"/><path d="M8 66c1-13 11-20 24-20s23 7 24 20z" fill="#fff"/>${h(P.back)}<ellipse cx="32" cy="31" rx="${P.back==='tud'?10.5:11.5}" ry="12" fill="${P.sk}"/>${h(P.front)}<circle cx="27.5" cy="32" r="1.7" fill="${K}"/><circle cx="36.5" cy="32" r="1.7" fill="${K}"/><path d="M28.5 37.5q3.5 3 7 0" stroke="${K}" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="36" r="2" fill="#ff8a8a" opacity=".35"/><circle cx="39.5" cy="36" r="2" fill="#ff8a8a" opacity=".35"/>${P.x}</g></g></svg>`}
+const chHTML=i=>`<div class="ch" style="--c:${PEOPLE[i].c}"><span class="lg a"></span><span class="lg b"></span><span class="bod"></span>${face(i)}</div>`;
+const PPL='<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>';
+
+/* obstacle art, 70 x 280 */
+function bricks(){let s='<rect width="70" height="280" rx="4" fill="#b86f35"/>';for(let r=0;r<16;r++){const y=r*17.5,o=r%2?-12:0;for(let x=o;x<70;x+=24)s+=`<rect x="${x+1.5}" y="${y+1.5}" width="21" height="14.5" rx="2" fill="#c98446"/>`}return s+'<rect width="70" height="10" rx="3" fill="#8f5226"/>'}
+const OB={
+wall:{t:'Wall',a:'Boost each other over the wall',svg:bricks()},
+log:{t:'Heavy log',a:'Lift the log together',svg:'<rect x="12" y="6" width="46" height="270" rx="23" fill="#8a5426"/><path d="M24 40v200M35 30v220M46 50v190" stroke="#6e3f1a" stroke-width="3" stroke-linecap="round"/><ellipse cx="35" cy="20" rx="23" ry="14" fill="#d9a066"/><ellipse cx="35" cy="20" rx="14" ry="8" fill="none" stroke="#b5733a" stroke-width="2.5"/><ellipse cx="35" cy="20" rx="6" ry="3.5" fill="none" stroke="#b5733a" stroke-width="2.5"/>'},
+river:{t:'River',a:'Paddle across as one',svg:'<rect width="70" height="280" fill="#3f8fe0"/>'+Array.from({length:9},(_,i)=>`<path d="M8 ${18+i*30}q9-7 18 0t18 0 18 0" stroke="#bfe0ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>`).join('')+'<rect x="16" y="110" width="38" height="60" rx="6" fill="#c4823f"/><path d="M16 130h38M16 150h38" stroke="#8a5426" stroke-width="3"/>'},
+tug:{t:'Tug of war',a:'Pull together and win',svg:'<rect x="4" width="62" height="280" rx="30" fill="#7a5a2e" opacity=".45"/><path d="M35 0c-12 35 12 70 0 105s12 70 0 105 12 70 0 70" stroke="#e8c88f" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M35 0c-12 35 12 70 0 105s12 70 0 105 12 70 0 70" stroke="#c9a364" stroke-width="10" fill="none" stroke-dasharray="4 10"/><path d="M35 132l22 8-22 8z" fill="#e2508a"/>'},
+pyramid:{t:'Human pyramid',a:'Build the pyramid and climb',svg:'<rect x="6" y="0" width="58" height="280" rx="4" fill="#c4823f"/><path d="M20 0v280M35 0v280M50 0v280" stroke="#a8692e" stroke-width="3"/><rect x="2" y="0" width="66" height="12" rx="3" fill="#8a5426"/><path d="M35 0V-30" stroke="#0a1a4a" stroke-width="3"/>'},
+web:{t:'Spider web',a:'Pass everyone through the web',svg:'<rect x="0" width="8" height="280" rx="3" fill="#8a5426"/><rect x="62" width="8" height="280" rx="3" fill="#8a5426"/>'+Array.from({length:8},(_,i)=>`<path d="M8 ${i*36}L62 ${i*36+36}M62 ${i*36}L8 ${i*36+36}" stroke="#fff" stroke-width="2.5"/>`).join('')+'<path d="M8 140h54M35 0v280" stroke="#fff" stroke-width="2"/>'},
+finish:{t:'Finish',a:'',svg:Array.from({length:20},(_,r)=>[0,1,2,3,4].map(c=>(r+c)%2?`<rect x="${c*14}" y="${r*14}" width="14" height="14" fill="#0a1a4a"/>`:`<rect x="${c*14}" y="${r*14}" width="14" height="14" fill="#fff"/>`).join('')).join('')}};
+
+const LANES=[150,240,330],SPEED=190,GAME=+(new URLSearchParams(location.search).get('t'))||45,MAX=8;
+let W=640,PX=250,GAP=31;
+function layout(){const nar=vp.parentElement.clientWidth<560;W=nar?420:640;PX=nar?130:250;GAP=nar?17:31;vp.style.aspectRatio=W+'/400';st.style.width=W+'px';$('fx').style.width=W+'px';fit()}
+const COURSE=[
+['o',700,'wall',2],['p',1000,0],['p',1300,2],['x',1450,1,'Ego'],
+['o',1750,'log',3],['p',2000,1],['p',2200,0],['x',2200,2,'Blame'],['p',2400,2],['x',2550,0,'Gossip'],
+['o',2850,'river',4],['p',3100,2],['x',3250,1,'Ego'],['p',3350,0],['p',3550,1],['x',3700,2,'Gossip'],
+['o',3950,'tug',5],['p',4200,0],['x',4300,1,'Blame'],['p',4450,2],['p',4650,1],['x',4800,0,'Ego'],
+['o',5050,'pyramid',6],['p',5300,1],['x',5450,0,'Gossip'],['p',5550,2],['p',5750,0],['x',5900,2,'Blame'],
+['o',6150,'web',7],['p',6400,1],['p',6600,2],['x',6700,1,'Ego'],['f',7000,'finish',0]];
+let G,raf,last;
+
+/* hills */
+$('hill').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="56"><path d="M0 56V34C60 10 120 8 190 30S300 20 360 12 470 18 520 30 600 26 640 34V56z" fill="#3f9a4a"/><g fill="#2f7f3a"><circle cx="90" cy="28" r="12"/><rect x="88" y="34" width="4" height="12"/><circle cx="430" cy="22" r="14"/><rect x="428" y="30" width="4" height="14"/><circle cx="560" cy="30" r="10"/></g></svg>')}")`;
+
+function fit(){st.style.transform=`scale(${vp.clientWidth/W})`}
+const ro=new ResizeObserver(()=>{if(!G||!G.run)layout();else fit()});ro.observe(vp.parentElement);
+
+function say(t,cls){const d=document.createElement('div');d.className=cls||'';d.textContent=t;$('fx').replaceChildren(d)}
+function el(html,cls){const d=document.createElement('div');d.className='it '+cls;d.innerHTML=html;world.appendChild(d);return d}
+
+function reset(){
+  layout();
+  world.innerHTML='';$('fx').innerHTML='';
+  G={t:0,D:0,lane:1,y:LANES[1],hist:[],pause:0,score:0,cleared:0,stuck:0,lost:0,joined:0,run:true,fin:false,items:[],team:[]};
+  const me=el(chHTML(0)+'<span class="you">You</span>','me');
+  G.team.push({i:0,el:me});
+  let pi=1;
+  for(const c of COURSE){
+    if(c[0]==='p'){G.items.push({k:'p',d:c[1],lane:c[2],el:el(chHTML(1)+'<span class="tag"></span>','walker')})}
+    else if(c[0]==='x'){G.items.push({k:'x',d:c[1],lane:c[2],el:el(c[3],'bad'),w:c[3]})}
+    else{const o=OB[c[2]];G.items.push({k:c[0],d:c[1],type:c[2],need:c[3],el:el(`<svg viewBox="0 0 70 280" overflow="visible">${o.svg}</svg>`+(c[3]?`<div class="need"><b>${o.t}</b><span>${PPL}${c[3]}</span></div>`:`<div class="need"><b>Finish</b></div>`),'ob')})}
+  }
+  // pre-assign walker identities lazily
+  updHud();
+}
+function freePerson(){const inTeam=new Set(G.team.map(m=>m.i));const pool=[1,2,3,4,5,6,7,8].filter(i=>!inTeam.has(i));const unseen=pool.filter(i=>!G.seen||!G.seen.has(i));const arr=unseen.length?unseen:pool;return arr[0]}
+function setWalker(it){if(it.who)return;G.seen=G.seen||new Set();const i=freePerson();it.who=i;G.seen.add(i);it.el.innerHTML=chHTML(i)+`<span class="tag">${PEOPLE[i].n}</span>`}
+function updHud(){$('tcount').textContent=G.team.length;$('score').textContent=G.score}
+function hopAll(){for(const m of G.team){m.el.classList.remove('hop');void m.el.offsetWidth;m.el.classList.add('hop')}}
+function yAt(lag){const h=G.hist,tt=G.t-lag;for(let k=h.length-1;k>=0;k--)if(h[k][0]<=tt)return h[k][1];return h.length?h[0][1]:G.y}
+
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!G.run)return;
+  G.t+=dt;
+  const rem=Math.max(0,GAME-G.t);
+  $('time').textContent='0:'+String(Math.ceil(rem)).padStart(2,'0');
+  const moving=G.pause<=0;
+  if(moving)G.D+=SPEED*dt;else G.pause-=dt;
+  st.classList.toggle('run',moving);
+  G.y+=(LANES[G.lane]-G.y)*Math.min(1,dt*14);
+  G.hist.push([G.t,G.y]);if(G.hist.length>400)G.hist.shift();
+  $('hill').style.transform=`translateX(${-(G.D*.25)%640}px)`;
+  for(const l of document.querySelectorAll('.lane'))l.style.backgroundPosition=`${-G.D%120}px 0`;
+  G.team.forEach((m,k)=>{const x=PX-k*GAP,y=k?yAt(k*.12):G.y;m.el.style.transform=`translate(${x}px,${y}px)`;m.el.style.zIndex=Math.round(y)+(10-k)});
+  const n=G.team.length;
+  for(const it of G.items){
+    if(it.gone)continue;
+    const x=it.d-G.D+PX;
+    if(x<-120){it.el.style.display='none';it.gone=true;continue}
+    if(x>W+120){it.el.style.display='none';continue}
+    it.el.style.display='';
+    if(it.k==='p'){
+      setWalker(it);
+      it.el.style.transform=`translate(${x}px,${LANES[it.lane]}px)`;it.el.style.zIndex=LANES[it.lane];
+      if(!it.done&&Math.abs(x-PX)<26&&Math.abs(G.y-LANES[it.lane])<40){
+        it.done=true;it.gone=true;it.el.remove();
+        if(n<MAX){const m={i:it.who,el:el(chHTML(it.who),'mem')};G.team.push(m);G.score+=10;G.joined++;say(PEOPLE[it.who].n+' joined your team','good')}
+        else{G.score+=10;say('Team is full. '+PEOPLE[it.who].n+' cheers you on','good')}
+        updHud();
+      }
+    }else if(it.k==='x'){
+      it.el.style.transform=`translate(${x}px,${LANES[it.lane]-10}px)`;it.el.style.zIndex=LANES[it.lane];
+      if(!it.done&&Math.abs(x-PX)<34&&Math.abs(G.y-LANES[it.lane])<40){
+        it.done=true;it.el.style.opacity=.3;
+        if(G.team.length>1){const m=G.team.pop();G.lost++;m.el.classList.add('leave');m.el.style.opacity=0;m.el.style.transform+=' translateY(60px)';setTimeout(()=>m.el.remove(),800);say(it.w+' split the team. '+PEOPLE[m.i].n+' left','no')}
+        else say(it.w+' slows you down','no');
+        updHud();
+      }
+    }else{
+      it.el.style.transform=`translate(${x}px,0)`;it.el.style.zIndex=1;
+      if(!it.done){it.el.classList.toggle('ready',n>=it.need);it.el.classList.toggle('short',n<it.need)}
+      if(!it.done&&x-PX<44){
+        it.done=true;
+        if(it.k==='f'){G.score+=20*n;G.fin=true;hopAll();say('You crossed the finish line with '+n+(n>1?' people':' person'),'good');updHud();setTimeout(end,1300);G.run=false;st.classList.remove('run');return}
+        if(n>=it.need){G.score+=100+(n-it.need)*10;G.cleared++;hopAll();it.el.classList.add('pass');say(OB[it.type].a+'  +'+(100+(n-it.need)*10),'good')}
+        else{G.stuck++;G.pause=2.2;it.el.classList.add('stuck');
+          say(n===1?'Too high to climb alone. Find your team':'Needs '+it.need+' people. You have '+n,'no');
+          setTimeout(()=>{it.el.classList.remove('stuck');it.el.classList.add('pass')},2200)}
+        updHud();
+      }
+    }
+  }
+  if(rem<=0){G.run=false;st.classList.remove('run');say("Time's up",'no');setTimeout(end,900);return}
+  raf=requestAnimationFrame(tick);
+}
+function end(){
+  const n=G.team.length,c=G.cleared;
+  $('endrow').innerHTML=G.team.map(m=>face(m.i)).join('');
+  $('etitle').textContent=G.fin?(n>=6?'You crossed the line together':'You made it to the finish'):"Time's up";
+  $('etext').textContent=c>=5?'Every challenge needed more hands than one, and your team was there. That is what a team is for.':
+    c>=3?'You got further each time someone joined. Keep your team close and leave the ego behind.':
+    'Alone, the trail stops at the first wall. Gather more teammates and see how far you get.';
+  $('stats').innerHTML=[[G.score,'Score'],[c+' of 6','Challenges cleared'],[n,'Team at the end'],[G.lost,'Lost to ego, blame, gossip']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  $('end').hidden=false;$('again').focus();
+}
+function start(){$('intro').hidden=true;$('end').hidden=true;reset();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function move(l){if(G&&G.run)G.lane=Math.max(0,Math.min(2,l))}
+$('crew').innerHTML=face(0,'solo')+[1,2,3,4,5].map(i=>face(i)).join('');
+$('steps').innerHTML=[
+[`<span class="ic">${face(0)}</span>`,'<b>You start alone.</b> Tap a lane, or use the arrow keys, to move up and down'],
+[`<span class="ic">${face(1)}</span>`,'<b>Run into people to join them.</b> Your team follows behind you'],
+[`<span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9h14v12M5 13h14M5 17h14M9 9v4M15 13v4M12 17v4"/></svg></span>`,'<b>Every challenge needs a number of people.</b> Too few and you get stuck'],
+[`<span class="ic bd">Ego</span>`,'<b>Dodge Ego, Blame and Gossip.</b> They split the team']].map(([i,t])=>`<li>${i}<span>${t}</span></li>`).join('');
+$('go').onclick=()=>{$('cover').hidden=true;$('intro').hidden=false;$('start').focus()};
+$('start').onclick=start;$('again').onclick=start;
+vp.addEventListener('pointerdown',e=>{const r=vp.getBoundingClientRect(),y=(e.clientY-r.top)*400/r.height;move(y<195?0:y<285?1:2)});
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowUp'||e.key==='w'||e.key==='W'){e.preventDefault();move(G.lane-1)}
+  else if(e.key==='ArrowDown'||e.key==='s'||e.key==='S'){e.preventDefault();move(G.lane+1)}});
+const box=$('box');new ResizeObserver(()=>parent.postMessage({tt:document.documentElement.scrollHeight},'*')).observe(box);
+window.__g={get G(){return G},move,LANES};
+}
+</script>
+</body>
+</html>
