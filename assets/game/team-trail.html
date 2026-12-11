@@ -18,7 +18,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:transparent;color:#fff;font:16px/1.5 Poppins,system-ui,sans-serif;display:grid;justify-items:center;padding:0;overflow:hidden}
-.box{width:min(820px,100%);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 85% 0%,#2a52c9 0%,#0a1a4a 60%);border-radius:28px;padding:clamp(12px,2.5vw,24px);position:relative;overflow:hidden;box-shadow:none;min-height:520px}
+.box{width:100%;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 85% 0%,#2a52c9 0%,#0a1a4a 60%);border-radius:28px;padding:clamp(12px,2.5vw,24px);position:relative;overflow:hidden;box-shadow:none;min-height:520px}
 .hud{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .hud h1{font-size:19px;margin:0;font-weight:700;flex:1;white-space:nowrap}
 .pill{background:rgba(255,255,255,.1);border-radius:999px;padding:5px 13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;display:inline-flex;align-items:center;gap:6px}
@@ -26,7 +26,7 @@ body{margin:0;background:transparent;color:#fff;font:16px/1.5 Poppins,system-ui,
 .pill svg{width:16px;height:16px;stroke:var(--lime);fill:none;stroke-width:2.2;stroke-linecap:round}
 .vp{position:relative;width:100%;aspect-ratio:640/400;border-radius:18px;overflow:hidden;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
 .st{position:absolute;left:0;top:0;width:640px;height:400px;transform-origin:0 0;overflow:hidden;background:linear-gradient(#7fb6f5,#bfe0ff 96px,#57b45f 96px)}
-.hill{position:absolute;left:0;top:44px;width:1280px;height:56px;background-repeat:repeat-x}
+.hill{position:absolute;left:0;top:44px;width:3200px;height:56px;background-repeat:repeat-x}
 .lane{position:absolute;left:0;width:100%;height:90px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 60px,rgba(255,255,255,.07) 60px 120px)}
 .lane.l0{top:105px;background-color:#4fa957}.lane.l1{top:195px;background-color:#5cb964}.lane.l2{top:285px;background-color:#4fa957}
 .dirt{position:absolute;left:0;right:0;top:375px;height:25px;background:#3d8a45}
@@ -70,7 +70,12 @@ body{margin:0;background:transparent;color:#fff;font:16px/1.5 Poppins,system-ui,
 .ov[hidden]{display:none}
 .ov h2{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
 .ov p{margin:0 0 16px;color:#d4ddf5;max-width:56ch}
-.cover{align-items:center;text-align:center;z-index:21}
+.cover{align-items:center;text-align:center;z-index:21;cursor:pointer}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(218,227,90,.16);color:var(--lime);border:1px solid rgba(218,227,90,.5);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:22px}
+.badge svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.play{width:18px;height:18px;fill:currentColor;margin-right:8px}
+#go{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(218,227,90,.18)}}
 .cover h2{font-size:clamp(34px,7vw,56px);max-width:13ch}
 .cover p{font-size:18px}
 .crew{display:flex;justify-content:center;margin-bottom:22px}
@@ -116,10 +121,11 @@ body{margin:0;background:transparent;color:#fff;font:16px/1.5 Poppins,system-ui,
   <p class="hint" id="hint">Tap a lane to move there, or use the arrow keys</p>
 
   <div class="ov cover" id="cover">
+    <span class="badge"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01"/></svg>Mini game · 45 seconds</span>
     <div class="crew" id="crew"></div>
     <h2>Can you make it alone?</h2>
     <p>Try our 45-second team challenge</p>
-    <div class="btns"><button class="btn" id="go">Let's try</button></div>
+    <div class="btns"><button class="btn" id="go"><svg class="play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg>Play now</button></div>
   </div>
 
   <div class="ov" id="intro" hidden>
@@ -183,7 +189,7 @@ finish:{t:'Finish',a:'',svg:Array.from({length:20},(_,r)=>[0,1,2,3,4].map(c=>(r+
 
 const LANES=[150,240,330],SPEED=190,GAME=+(new URLSearchParams(location.search).get('t'))||45,MAX=8;
 let W=640,PX=250,GAP=31;
-function layout(){const nar=vp.parentElement.clientWidth<560;W=nar?420:640;PX=nar?130:250;GAP=nar?17:31;vp.style.aspectRatio=W+'/400';st.style.width=W+'px';$('fx').style.width=W+'px';fit()}
+function layout(){const cw=vp.parentElement.clientWidth,nar=cw<560;W=nar?420:Math.max(640,Math.round(cw*400/470));PX=nar?130:Math.round(Math.max(250,W*.3));GAP=nar?17:31;vp.style.aspectRatio=W+'/400';st.style.width=W+'px';$('fx').style.width=W+'px';fit()}
 const COURSE=[
 ['o',700,'wall',2],['p',1000,0],['p',1300,2],['x',1450,1,'Ego'],
 ['o',1750,'log',3],['p',2000,1],['p',2200,0],['x',2200,2,'Blame'],['p',2400,2],['x',2550,0,'Gossip'],
@@ -296,7 +302,7 @@ $('steps').innerHTML=[
 [`<span class="ic">${face(1)}</span>`,'<b>Run into people to join them.</b> Your team follows behind you'],
 [`<span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9h14v12M5 13h14M5 17h14M9 9v4M15 13v4M12 17v4"/></svg></span>`,'<b>Every challenge needs a number of people.</b> Too few and you get stuck'],
 [`<span class="ic bd">Ego</span>`,'<b>Dodge Ego, Blame and Gossip.</b> They split the team']].map(([i,t])=>`<li>${i}<span>${t}</span></li>`).join('');
-$('go').onclick=()=>{$('cover').hidden=true;$('intro').hidden=false;$('start').focus()};
+$('cover').onclick=()=>{$('cover').hidden=true;$('intro').hidden=false;$('start').focus()};
 $('start').onclick=start;$('again').onclick=start;
 vp.addEventListener('pointerdown',e=>{const r=vp.getBoundingClientRect(),y=(e.clientY-r.top)*400/r.height;move(y<195?0:y<285?1:2)});
 addEventListener('keydown',e=>{
