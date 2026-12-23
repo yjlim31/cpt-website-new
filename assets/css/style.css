@@ -1115,3 +1115,13 @@ h3,h4{font-weight:600}
   .tw-replay:hover{background:var(--lime);color:var(--ink)}
   .tw-card.tw-ended .tw-replay{opacity:1}
 .tb-length[hidden]{display:none}
+
+/* ===== Our team: three groups, every card name + title + one line ===== */
+.team-h{margin:56px 0 0;font-family:"Poppins","Jakarta",sans-serif;font-size:clamp(20px,1.9vw,26px);font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.team-h+.team-grid{margin-top:20px}
+.team-five{grid-template-columns:repeat(5,1fr);gap:18px}
+.member .cap p{margin:6px 0 0;color:var(--muted);font-size:14px;font-weight:500;line-height:1.5}
+.member-ph{background:radial-gradient(circle at 52% 42%,#80807e,#686866)}
+.member-ph span{width:auto;aspect-ratio:auto;background:none;box-shadow:none;color:#fff;font-weight:500;font-size:clamp(34px,4vw,60px);letter-spacing:.02em}
+@media (max-width:1000px){.team-five{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.team-h{margin-top:40px}.team-five{grid-template-columns:1fr 1fr;gap:14px}.member .cap p{font-size:13px}}
