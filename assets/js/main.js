@@ -209,12 +209,20 @@
 })();
 
 /* ---------- enquiry form → WhatsApp (works without a backend) ---------- */
+/* team building length: shown only while Team Building is ticked */
+(() => {
+  const tb = document.getElementById('i1'), box = document.getElementById('tbLength');
+  if (!tb || !box) return;
+  const sync = () => { box.hidden = !tb.checked; if (!tb.checked) box.querySelectorAll('input').forEach(r => r.checked = false); };
+  tb.addEventListener('change', sync); sync();
+})();
 document.getElementById('enquiry')?.addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const msg = [
     'Hi CPT, I would like a proposal.',
     'Interested in: ' + (f.getAll('interest').join(', ') || '-'),
+    ...(f.getAll('interest').includes('Team Building') ? ['Team building length: ' + (f.get('duration') || '-')] : []),
     'Name: ' + f.get('name'), 'Company: ' + (f.get('company') || '-'),
     'Email: ' + f.get('email'), 'Phone: ' + (f.get('phone') || '-'),
     'Team size: ' + f.get('size'), 'Preferred month: ' + (f.get('month') || '-'),
