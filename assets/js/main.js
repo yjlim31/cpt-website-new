@@ -209,11 +209,16 @@
 })();
 
 /* ---------- enquiry form → WhatsApp (works without a backend) ---------- */
-/* team building length: shown only while Team Building is ticked */
+/* one extra question per service: length for Team Building, hours for Hall Rental */
 (() => {
-  const tb = document.getElementById('i1'), box = document.getElementById('tbLength');
-  if (!tb || !box) return;
-  const sync = () => { box.hidden = !tb.checked; if (!tb.checked) box.querySelectorAll('input').forEach(r => r.checked = false); };
+  const tb = document.getElementById('i1'), hall = document.getElementById('i9');
+  const box = document.getElementById('tbLength'), hours = document.getElementById('hallHours');
+  if (!tb || !hall || !box || !hours) return;
+  const input = hours.querySelector('input');
+  const sync = () => {
+    box.hidden = !tb.checked; if (!tb.checked) box.querySelectorAll('input').forEach(r => r.checked = false);
+    hours.hidden = !hall.checked; input.required = hall.checked; if (!hall.checked) input.value = '';
+  };
   document.querySelectorAll('#enquiry input[name="interest"]').forEach(r => r.addEventListener('change', sync)); sync();
 })();
 document.getElementById('enquiry')?.addEventListener('submit', e => {
@@ -223,12 +228,15 @@ document.getElementById('enquiry')?.addEventListener('submit', e => {
     'Hi CPT, I would like a proposal.',
     'Interested in: ' + (f.getAll('interest').join(', ') || '-'),
     ...(f.getAll('interest').includes('Team Building') ? ['Team building length: ' + (f.get('duration') || '-')] : []),
+    ...(f.get('interest') === 'Hall Rental' ? ['Hall rental hours: ' + (f.get('hours') || '-')] : []),
     'Name: ' + f.get('name'), 'Company: ' + (f.get('company') || '-'),
     'Email: ' + f.get('email'), 'Phone: ' + (f.get('phone') || '-'),
     'Team size: ' + f.get('size'), 'Preferred month: ' + (f.get('month') || '-'),
     'Message: ' + (f.get('message') || '-')
   ].join('\n');
-  const url = 'https://wa.me/60189708823?text=' + encodeURIComponent(msg);
+  // Hall Rental has its own WhatsApp line (the number behind wa.link/j8l7nc); a short link cannot carry the message
+  const line = f.get('interest') === 'Hall Rental' ? '60187603066' : '60189708823';
+  const url = 'https://wa.me/' + line + '?text=' + encodeURIComponent(msg);
   const btn = e.target.querySelector('button[type=submit]');
   let w = null; try { w = window.open(url, '_blank'); } catch (_) {}
   if (!w) { btn.outerHTML = '<a class="btn btn-primary full" href="' + url + '" target="_blank" rel="noopener">Tap to open WhatsApp <span class="ar">→</span></a>'; }
