@@ -376,11 +376,11 @@
     <form class="enquiry" id="enquiry" data-reveal>
       <div class="full">
         <label style="margin-bottom:8px">I'm interested in</label>
-        <div class="pills">
-          <input type="checkbox" id="i1" name="interest" value="Team Building" checked><label for="i1">Team Building</label>
-          <input type="checkbox" id="i7" name="interest" value="Corporate Retreat"><label for="i7">Corporate Retreat</label>
-          <input type="checkbox" id="i8" name="interest" value="Corporate Training"><label for="i8">Corporate Training</label>
-          <input type="checkbox" id="i9" name="interest" value="Hall Rental"><label for="i9">Hall Rental</label>
+        <div class="pills" role="radiogroup" aria-label="I'm interested in">
+          <input type="radio" id="i1" name="interest" value="Team Building" checked><label for="i1">Team Building</label>
+          <input type="radio" id="i7" name="interest" value="Corporate Retreat"><label for="i7">Corporate Retreat</label>
+          <input type="radio" id="i8" name="interest" value="Corporate Training"><label for="i8">Corporate Training</label>
+          <input type="radio" id="i9" name="interest" value="Hall Rental"><label for="i9">Hall Rental</label>
         </div>
       </div>
       <div class="full tb-length" id="tbLength">
@@ -430,7 +430,7 @@
 <script src="assets/js/gsap.min.js"></script>
 <script src="assets/js/ScrollTrigger.min.js"></script>
 <script src="assets/js/lenis.min.js"></script>
-<script src="assets/js/main.js?v=20261223"></script>
+<script src="assets/js/main.js?v=20261223b"></script>
 <script src="assets/js/team-work.js?v=20261214" defer></script>
 <script>addEventListener("message",e=>{if(e.data&&e.data.tt){const f=document.getElementById("gameFrame");if(f&&e.source===f.contentWindow)f.style.height=e.data.tt+"px"}});</script>
 </body>

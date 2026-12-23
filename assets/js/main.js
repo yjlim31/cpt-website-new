@@ -20,7 +20,7 @@
     if (!el) return;
     e.preventDefault();
     document.getElementById('nav').classList.remove('open');
-    if (a.dataset.interest) { const box = document.querySelector('#enquiry input[value="' + a.dataset.interest + '"]'); if (box) box.checked = true; }
+    if (a.dataset.interest) { const box = document.querySelector('#enquiry input[value="' + a.dataset.interest + '"]'); if (box) { box.checked = true; box.dispatchEvent(new Event('change')); } }
     lenis ? lenis.scrollTo(el, { offset: -90 }) : el.scrollIntoView({ behavior: 'smooth' });
   }));
 
@@ -214,7 +214,7 @@
   const tb = document.getElementById('i1'), box = document.getElementById('tbLength');
   if (!tb || !box) return;
   const sync = () => { box.hidden = !tb.checked; if (!tb.checked) box.querySelectorAll('input').forEach(r => r.checked = false); };
-  tb.addEventListener('change', sync); sync();
+  document.querySelectorAll('#enquiry input[name="interest"]').forEach(r => r.addEventListener('change', sync)); sync();
 })();
 document.getElementById('enquiry')?.addEventListener('submit', e => {
   e.preventDefault();
