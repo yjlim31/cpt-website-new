@@ -1194,15 +1194,16 @@ form.enquiry label[hidden]{display:none}
 :lang(zh) :is(h1,h2,h3){font-weight:800}
 :lang(zh) .hero h1{font-size:clamp(42px,8vw,124px)}
 :lang(zh) .h-lg{font-size:clamp(36px,4.6vw,66px)}
-/* understand, trust, achieve: photo cards in place of circles */
-.journey{width:min(1240px,100% - 48px)}
-.j-intro{font-size:clamp(22px,2.2vw,32px);color:var(--ink)}
-.j-steps{gap:clamp(18px,2vw,28px)}
-.j-photo{width:100%;aspect-ratio:4/3;padding:0;border-radius:22px;background:none;box-shadow:0 24px 40px -28px rgba(10,26,74,.55)}
-.j-photo img{border-radius:22px}
-.j-num{left:20px;right:auto;top:auto;bottom:-24px;width:52px;height:52px;border-radius:14px;background:var(--lime);color:var(--ink);font-size:24px;border:0}
-.j-step{align-items:flex-start;text-align:left}
-.j-step h3{margin-top:18px}
-.j-step p{max-width:24em}
-.j-photo img{position:absolute;inset:0}
-.j-step{justify-content:flex-start}
+/* understand, trust, achieve: small photo cards joined by a dotted line */
+.j-intro{font-size:clamp(22px,2.2vw,32px);color:var(--ink);margin-bottom:34px}
+.j-steps{--jw:clamp(210px,20vw,264px);gap:clamp(20px,4vw,60px)}
+.j-photo{width:var(--jw);aspect-ratio:4/3;padding:0;border-radius:18px;background:#fff;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--lime),0 24px 40px -22px rgba(10,26,74,.5)}
+.j-photo img{position:absolute;inset:0;border-radius:18px}
+.j-num{right:-16px;top:-18px;border-radius:12px}
+.j-path{left:14%;width:72%;top:calc(clamp(210px,20vw,264px) * .375)}
+.j-path path{stroke-width:3.5;opacity:.7}
+@media (max-width:800px){
+  .j-steps{--jw:min(270px,72vw);gap:74px}
+  .j-step{position:relative}
+  .j-step:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-58px;height:40px;border-left:3.5px dotted var(--royal);opacity:.6}
+}
