@@ -53,7 +53,7 @@
   if (mm) {
     mm.nudge = 0; mm.hold = 0; mm.hover = false;
     const step = () => { const f = mt.querySelector('.moment'); return f ? f.getBoundingClientRect().width + 20 : 300; };
-    document.querySelectorAll('.mnav').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.moment-nav .mnav').forEach(b => b.addEventListener('click', () => {
       mm.nudge -= parseFloat(b.dataset.dir) * step(); mm.hold = performance.now() + 6000;
     }));
     const row = mt.parentElement;
@@ -85,12 +85,39 @@
     const own = [...t.children];
     for (let i = 0; i < 3; i++) own.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); t.append(k); });
   });
-  let mX = 0;
+  let mX = 0, mNudge = 0, mHold = 0, mFling = 0, mDrag = null;
+  /* visitors can move the belt themselves: arrows (forward = the way the belt runs), mouse drag or finger swipe */
+  const mStage = document.querySelector('.shift .m-stage');
+  if (mStage && mTracks.length) {
+    const cardStep = () => mTracks[0].firstElementChild.getBoundingClientRect().width + 20;
+    mStage.querySelectorAll('.mnav').forEach(b => b.addEventListener('click', () => {
+      mFling = 0; mNudge += parseFloat(b.dataset.dir) * cardStep(); mHold = performance.now() + 2500;
+    }));
+    mStage.addEventListener('pointerdown', e => {
+      if (mDrag || e.button || e.target.closest('.mnav')) return;
+      mDrag = { id: e.pointerId, x: e.clientX, t: e.timeStamp, v: 0 }; mNudge = mFling = 0;
+      mStage.setPointerCapture(e.pointerId); mStage.classList.add('dragging');
+    });
+    mStage.addEventListener('pointermove', e => {
+      if (!mDrag || e.pointerId !== mDrag.id) return;
+      const d = e.clientX - mDrag.x, dt = Math.max(e.timeStamp - mDrag.t, 1);
+      mX += d; mDrag.v = mDrag.v * 0.6 + (d / dt) * 16 * 0.4; mDrag.x = e.clientX; mDrag.t = e.timeStamp;
+    });
+    const drop = e => {
+      if (!mDrag || e.pointerId !== mDrag.id) return;
+      if (!reduce && e.type === 'pointerup' && e.timeStamp - mDrag.t < 80) mFling = Math.max(-45, Math.min(45, mDrag.v));
+      mDrag = null; mHold = performance.now() + 1500; mStage.classList.remove('dragging');
+    };
+    mStage.addEventListener('pointerup', drop); mStage.addEventListener('pointercancel', drop);
+  }
   gsap.ticker.add(() => {
     if (!mTracks.length) return;
     const w = (mTracks[0].scrollWidth + 20) / 4;
-    mX += reduce ? 0 : 0.9 + boost * 0.4;
-    if (mX >= 0) mX -= w;
+    if (mNudge) { const d = reduce || Math.abs(mNudge) < 0.5 ? mNudge : mNudge * 0.16; mX += d; mNudge -= d; }
+    if (mFling) { mX += mFling; mFling *= 0.94; if (Math.abs(mFling) < 0.3) mFling = 0; }
+    if (!reduce && !mDrag && performance.now() > mHold) mX += 1.3 + boost * 0.4;
+    while (mX >= 0) mX -= w;
+    while (mX < -w) mX += w;
     mTracks.forEach(t => { t.style.transform = `translateX(${mX}px)`; });
   });
   mX = -(mTracks.length ? (mTracks[0].scrollWidth + 20) / 4 : 0);

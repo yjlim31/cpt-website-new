@@ -1258,3 +1258,10 @@ form.enquiry label[hidden]{display:none}
 html[lang^="zh"] :is(.story h3,.hero .lead>span){word-break:keep-all;overflow-wrap:anywhere}
 .where h2,.where h3{font-size:clamp(24px,2.25vw,34px)}
 html[lang^="zh"] .where :is(h2,h3){word-break:keep-all;overflow-wrap:anywhere}
+
+/* before/after belt: manual browse */
+.shift .m-stage{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.shift .m-stage.dragging{cursor:grabbing}
+.shift .m-stage .mcard img{pointer-events:none;-webkit-user-drag:none}
+.shift-nav{position:absolute;inset:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(12px,2.5vw,36px);pointer-events:none}
+.shift-nav .mnav{pointer-events:auto;box-shadow:0 14px 30px -12px rgba(10,26,74,.55)}
