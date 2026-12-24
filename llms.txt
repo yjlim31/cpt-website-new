@@ -35,7 +35,7 @@
 
 ## 中文页面 (Chinese pages)
 
-- [Team Building 公司，全马都能办｜HRDF 可申请｜CPT](https://yjlim31.github.io/cpt-website-new/zh/): 全马 Team Building 公司，总部在新山（JB）。酒店、巴士、餐饮、团队 T 恤和活动一条龙包办，吉隆坡、马六甲、槟城等地都可以办，HRD Corp（HRDF）可申请。
+- [Team Building 公司，全马都能办｜HRDF 可申请｜CPT](https://yjlim31.github.io/cpt-website-new/zh/): 全马 Team Building 公司，总部在新山（JB）。酒店、巴士、餐饮、团队 T 恤和活动一站式安排，吉隆坡、马六甲、槟城等地都可以办，HRD Corp（HRDF）可申请。
 - [关于 CPT Development｜马来西亚 Team Building 与企业培训公司](https://yjlim31.github.io/cpt-website-new/zh/about.html): CPT Development 是柔佛依斯干达公主城的 HRD Corp 注册培训机构，8 年以上经验，服务全马 300 多家公司与机构。认识我们的团队。
 - [全马 Team Building 活动｜新山、吉隆坡、马六甲、槟城｜CPT](https://yjlim31.github.io/cpt-website-new/zh/team-building.html): 五种 Team Building 活动，适合 15 至 500 人，新山、迪沙鲁、马六甲、吉隆坡、槟城等全马各地都可以办，HRD Corp（HRDF）可申请。一个工作日内报价。
 - [公司旅行、家庭日与年度晚宴策划｜全马｜CPT](https://yjlim31.github.io/cpt-website-new/zh/corporate-retreat.html): 全马公司旅行、企业会议、家庭日和年度晚宴，从场地、交通、餐饮到司仪和游戏，由 CPT Development 全程策划。
