@@ -1171,3 +1171,15 @@ h3,h4{font-weight:600}
 @media (max-width:1000px){.team-five{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){.team-h{margin-top:40px}.team-five{grid-template-columns:1fr 1fr;gap:14px}}
 form.enquiry label[hidden]{display:none}
+
+/* language switch */
+.lang{flex:none;display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.lang a{display:grid;place-items:center;min-width:44px;height:38px;padding:0 10px;border-radius:7px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none}
+.lang a:hover{color:var(--royal)}
+.lang a[aria-current]{background:var(--ink);color:#fff}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:0;line-height:1.25}
+:lang(zh) .hero h1 .line{padding-bottom:.08em}
+:lang(zh) p,:lang(zh) li{line-height:1.75}
+@media (max-width:1100px){.lang{margin-left:auto}.nav-in{gap:14px}.burger{margin-left:0}}
+@media (max-width:640px){.lang a{min-width:42px;height:44px;padding:0 7px;font-size:14px}.nav-in{width:calc(100% - 28px)}}
+@media (min-width:1001px){.pp-grid.pp-7 .pp-card:first-child{grid-column:span 2}}
