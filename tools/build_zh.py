@@ -59,6 +59,7 @@ for f in pages:
             if key in ('name', 'text', 'serviceType', 'jobTitle') and norm(o) in Z: return Z[norm(o)]
             if key in ('url', 'item') and o.startswith(B) and 'assets/' not in o: return B + 'zh/' + o[len(B):]
         return o
+    for e in b.find_all(string=re.compile(r'^\.\s*$')): e.replace_with(e.replace('.', '。'))   # full stop left alone after a link
     for j in b.find_all('script', type='application/ld+json'):
         g = json.loads(j.string)
         for n in g.get('@graph', [g]):
