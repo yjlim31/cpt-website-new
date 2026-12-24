@@ -255,20 +255,25 @@
 document.getElementById('enquiry')?.addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
+  // the Chinese pages send a Chinese message, using the labels the visitor saw
+  const zh = document.documentElement.lang.startsWith('zh');
+  const t = (en, cn) => zh ? cn + '：' : en + ': ';
+  const picked = n => { const r = e.target.querySelector('input[name="' + n + '"]:checked'); return r ? r.nextElementSibling.textContent.trim() : '-'; };
+  const interest = f.get('interest');
   const msg = [
-    'Hi CPT, I would like a proposal.',
-    'Interested in: ' + (f.getAll('interest').join(', ') || '-'),
-    ...(f.getAll('interest').includes('Team Building') ? ['Team building length: ' + (f.get('duration') || '-')] : []),
-    ...(f.get('interest') === 'Hall Rental' ? ['Hall rental hours: ' + (f.get('hours') || '-')] : []),
-    'Name: ' + f.get('name'), 'Company: ' + (f.get('company') || '-'),
-    'Email: ' + f.get('email'), 'Phone: ' + (f.get('phone') || '-'),
-    'Team size: ' + f.get('size'), 'Preferred month: ' + (f.get('month') || '-'),
-    'Message: ' + (f.get('message') || '-')
+    zh ? '您好 CPT，我想索取建议书与报价。' : 'Hi CPT, I would like a proposal.',
+    t('Interested in', '咨询项目') + picked('interest'),
+    ...(interest === 'Team Building' ? [t('Team building length', '活动时长') + picked('duration')] : []),
+    ...(interest === 'Hall Rental' ? [t('Hall rental hours', '租用时数') + (f.get('hours') || '-')] : []),
+    t('Name', '姓名') + f.get('name'), t('Company', '公司') + (f.get('company') || '-'),
+    t('Email', '电邮') + f.get('email'), t('Phone', '电话') + (f.get('phone') || '-'),
+    t('Team size', '人数') + e.target.querySelector('[name="size"]').selectedOptions[0].textContent, t('Preferred month', '预计月份') + (f.get('month') || '-'),
+    t('Message', '其他要求') + (f.get('message') || '-')
   ].join('\n');
   // Hall Rental has its own WhatsApp line (the number behind wa.link/j8l7nc); a short link cannot carry the message
   const line = f.get('interest') === 'Hall Rental' ? '60187603066' : '60189708823';
   const url = 'https://wa.me/' + line + '?text=' + encodeURIComponent(msg);
   const btn = e.target.querySelector('button[type=submit]');
   let w = null; try { w = window.open(url, '_blank'); } catch (_) {}
-  if (!w) { btn.outerHTML = '<a class="btn btn-primary full" href="' + url + '" target="_blank" rel="noopener">Tap to open WhatsApp <span class="ar">→</span></a>'; }
+  if (!w) { btn.outerHTML = '<a class="btn btn-primary full" href="' + url + '" target="_blank" rel="noopener">' + (zh ? '点击打开 WhatsApp' : 'Tap to open WhatsApp') + ' <span class="ar">→</span></a>'; }
 });
