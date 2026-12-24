@@ -74,7 +74,6 @@ for f in pages:
     en['href'] = '../' + f; en['hreflang'] = 'en-MY'; del en['aria-current']; zh['href'] = f; zh['aria-current'] = 'true'; del zh['hreflang']
     for sc in b.find_all('script', src=True):
         sc['src'] = re.sub(r'(team-work|consent)\.js', r'\1.zh.js', sc['src'])
-    for g in b.find_all('iframe', id='gameFrame'): g['src'] = g['src'].replace('team-trail.html', 'team-trail.zh.html')
     out = str(b); han = '[\u4e00-\u9fff，。、？！]'; tag = '(?:em|b|strong|span|a)'   # no spaces between Chinese words
     out = re.sub(f'({han}) +(<{tag}[ >])', r'\1\2', out); out = re.sub(f'(</{tag}>) +({han})', r'\1\2', out); out = re.sub(f'({han}</{tag}>) +(<{tag}[ >])', r'\1\2', out)
     open('zh/' + f, 'w').write(out)
@@ -84,11 +83,6 @@ for name in ('team-work', 'consent'):
     for a, c in json.load(open('tools/zh-scripts.json'))[name]:
         assert a in s, (name, a); s = s.replace(a, c)
     open(f'assets/js/{name}.zh.js', 'w').write('/* built by tools/build_zh.py */\n' + s)
-# the mini game inside the homepage
-s = open('assets/game/team-trail.html').read()
-for a, c in json.load(open('tools/zh-game.json')):
-    assert a in s, ('game', a); s = s.replace(a, c)
-open('assets/game/team-trail.zh.html', 'w').write(s)
 # sitemap with both languages
 every = [(url(f), url(f), url(f, True)) for f in pages] + [(url(f, True), url(f), url(f, True)) for f in pages]
 x = ''.join(f'  <url><loc>{u}</loc><xhtml:link rel="alternate" hreflang="en-MY" href="{e}"/><xhtml:link rel="alternate" hreflang="zh-MY" href="{z}"/></url>\n' for u, e, z in every)
