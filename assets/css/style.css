@@ -1256,3 +1256,5 @@ form.enquiry label[hidden]{display:none}
 .hero .lead>span+span{margin-top:6px}
 @media (min-width:801px){.hero .lead:has(>span){max-width:none}}
 html[lang^="zh"] :is(.story h3,.hero .lead>span){word-break:keep-all;overflow-wrap:anywhere}
+.where h2,.where h3{font-size:clamp(24px,2.25vw,34px)}
+html[lang^="zh"] .where :is(h2,h3){word-break:keep-all;overflow-wrap:anywhere}
