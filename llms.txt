@@ -57,4 +57,4 @@
 - [Points of You® 工作坊｜新山｜CPT](https://yjlim31.github.io/cpt-website-new/zh/points-of-you.html): 由认证导师带领的 Points of You® 工作坊，以图卡与引导式提问促进同事坦诚沟通，适合 10 至 80 人。
 - [新山培训场地与活动空间出租｜依斯干达公主城｜CPT](https://yjlim31.github.io/cpt-website-new/zh/hall-rental.html): 新山依斯干达公主城培训场地出租，课室式 30 人，剧院式 50 人，有智能白板和音响，可租半天或一天。
 - [常见问题｜团建、HRDF 与培训｜CPT](https://yjlim31.github.io/cpt-website-new/zh/faq.html): 关于全马团建、公司旅行、HRD Corp（HRDF）申请、企业培训和场地出租的常见问题。
-- [HRDF（HRD Corp）申请指南｜团建与培训｜CPT](https://yjlim31.github.io/cpt-website-new/zh/hrd-corp-claim-guide.html): HRD Corp（HRDF）团建与培训申请指南：e-TRiS 津贴申请、14 天期限、所需文件、出席名单、JD14 与津贴项目申请的完整流程。
+- [HRDF（HRD Corp）申请指南｜团建与培训｜CPT](https://yjlim31.github.io/cpt-website-new/zh/hrd-corp-claim-guide.html): HRD Corp（HRDF）团建与培训申请指南：e-TRiS grant 申请、14 天期限、所需文件、出席名单、JD14 与津贴（allowance）申请的完整流程。
