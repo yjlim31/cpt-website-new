@@ -100,8 +100,7 @@
   tl.from('.hero h1 .line > span', { yPercent: 110, duration: 1.2, stagger: 0.12 })
     .from('[data-hero]', { y: 30, opacity: 0, duration: 1, stagger: 0.1 }, '-=0.9')
     .fromTo('#swooshPath', { strokeDasharray: 420, strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, '-=1')
-    .from('.j-step', { y: 40, opacity: 0, duration: 1, stagger: 0.15 }, '-=1.2')
-    .fromTo('.j-path path', { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 2, ease: 'power1.out' }, '-=1');
+    .from('.j-step', { y: 40, opacity: 0, duration: 1, stagger: 0.15 }, '-=1.2');
 
   // photo orbs follow the mouse a little
   if (!isTouch) {

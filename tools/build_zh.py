@@ -44,6 +44,8 @@ for f in pages:
             elif v and v.startswith('https://wa.me/') and '?text=' in v:
                 e[a] = v.split('?')[0] + '?text=' + quote('你好 CPT，我想了解' + (t.split('｜')[0].strip()) + '。')
         if 'url(assets/' in e.get('style', ''): e['style'] = e['style'].replace('url(assets/', 'url(../assets/')
+    for e in b.select('.tw-title span'):
+        if not e.get_text(strip=True): e.decompose()   # Chinese slogan has fewer pieces
     b.title.string = t
     for q, v in (({'name': 'description'}, d), ({'property': 'og:title'}, t), ({'property': 'og:description'}, d), ({'property': 'og:url'}, url(f, True))): b.find('meta', q)['content'] = v
     b.find('link', rel='canonical')['href'] = url(f, True)
@@ -69,7 +71,9 @@ for f in pages:
     en['href'] = '../' + f; en['hreflang'] = 'en-MY'; del en['aria-current']; zh['href'] = f; zh['aria-current'] = 'true'; del zh['hreflang']
     for sc in b.find_all('script', src=True):
         sc['src'] = re.sub(r'(team-work|consent)\.js', r'\1.zh.js', sc['src'])
-    open('zh/' + f, 'w').write(str(b))
+    out = str(b); han = '[\u4e00-\u9fff，。、？！]'; tag = '(?:em|b|strong|span|a)'   # no spaces between Chinese words
+    out = re.sub(f'({han}) +(<{tag}[ >])', r'\1\2', out); out = re.sub(f'(</{tag}>) +({han})', r'\1\2', out); out = re.sub(f'({han}</{tag}>) +(<{tag}[ >])', r'\1\2', out)
+    open('zh/' + f, 'w').write(out)
 # scripts that carry visible words
 for name in ('team-work', 'consent'):
     s = open(f'assets/js/{name}.js').read()
@@ -81,3 +85,14 @@ every = [(url(f), url(f), url(f, True)) for f in pages] + [(url(f, True), url(f)
 x = ''.join(f'  <url><loc>{u}</loc><xhtml:link rel="alternate" hreflang="en-MY" href="{e}"/><xhtml:link rel="alternate" hreflang="zh-MY" href="{z}"/></url>\n' for u, e, z in every)
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + x + f'  <url><loc>{url("privacy.html")}</loc></url>\n</urlset>\n')
 print(len(pages), 'pages; not translated:', missing)
+
+# headline font: Noto Sans SC Black (OFL), cut down to the characters the headings use
+chars = set()
+for f in pages:
+    for h in BeautifulSoup(open('zh/' + f).read(), 'html.parser').select('h1,h2,h3,.tw-title,.tw-head'): chars |= set(h.get_text())
+src = os.environ.get('ZH_FONT')   # path to NotoSansSC[wght].ttf from github.com/google/fonts; needs fonttools and brotli
+if src:
+    from fontTools.ttLib import TTFont; from fontTools.varLib.instancer import instantiateVariableFont; from fontTools import subset
+    ft = TTFont(src); o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['kern']
+    sb = subset.Subsetter(o); sb.populate(text=''.join(chars)); sb.subset(ft); ft = instantiateVariableFont(ft, {'wght': 900}); ft.flavor = 'woff2'; ft.save('assets/fonts/zh-heading.woff2')
+    print('heading font', len(chars), 'characters,', os.path.getsize('assets/fonts/zh-heading.woff2') // 1024, 'KB')

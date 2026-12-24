@@ -1183,3 +1183,26 @@ form.enquiry label[hidden]{display:none}
 @media (max-width:1100px){.lang{margin-left:auto}.nav-in{gap:14px}.burger{margin-left:0}}
 @media (max-width:640px){.lang a{min-width:42px;height:44px;padding:0 7px;font-size:14px}.nav-in{width:calc(100% - 28px)}}
 @media (min-width:1001px){.pp-grid.pp-7 .pp-card:first-child{grid-column:span 2;aspect-ratio:auto;height:100%}}
+
+/* place line inside the h1, brand slogan stays the big headline */
+.hero h1{font-size:clamp(38px,7.4vw,116px)}
+.h1-place{display:block;font-size:clamp(17px,2vw,28px);font-weight:600;letter-spacing:0;line-height:1.4;margin-bottom:.7em}
+/* Chinese headings */
+@font-face{font-family:"Zh Heading";src:url(../fonts/zh-heading.woff2) format("woff2");font-weight:500 900;font-display:swap;unicode-range:U+2E80-9FFF,U+FF00-FFEF}
+:lang(zh) :is(h1,h2,h3,.tw-title,.tw-head){font-family:"Poppins","Zh Heading","PingFang SC","Microsoft YaHei",sans-serif}
+
+:lang(zh) :is(h1,h2,h3){font-weight:800}
+:lang(zh) .hero h1{font-size:clamp(42px,8vw,124px)}
+:lang(zh) .h-lg{font-size:clamp(36px,4.6vw,66px)}
+/* understand, trust, achieve: photo cards in place of circles */
+.journey{width:min(1240px,100% - 48px)}
+.j-intro{font-size:clamp(22px,2.2vw,32px);color:var(--ink)}
+.j-steps{gap:clamp(18px,2vw,28px)}
+.j-photo{width:100%;aspect-ratio:4/3;padding:0;border-radius:22px;background:none;box-shadow:0 24px 40px -28px rgba(10,26,74,.55)}
+.j-photo img{border-radius:22px}
+.j-num{left:20px;right:auto;top:auto;bottom:-24px;width:52px;height:52px;border-radius:14px;background:var(--lime);color:var(--ink);font-size:24px;border:0}
+.j-step{align-items:flex-start;text-align:left}
+.j-step h3{margin-top:18px}
+.j-step p{max-width:24em}
+.j-photo img{position:absolute;inset:0}
+.j-step{justify-content:flex-start}
