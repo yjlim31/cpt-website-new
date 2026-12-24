@@ -106,10 +106,10 @@ h1,h2,h3,h4{line-height:1.05;letter-spacing:-.03em;font-weight:700}
 .hw-row span{font-size:clamp(90px,13vw,200px);font-weight:700;letter-spacing:-.05em;line-height:.95;white-space:nowrap;padding-right:.4em;color:transparent;-webkit-text-stroke:2px rgba(44,116,230,.16)}
 .hw-row.fill span{color:rgba(218,227,90,.28);-webkit-text-stroke:0}
 .hero h1{font-size:clamp(44px,7.4vw,116px);margin:18px auto 22px;max-width:1200px}
-.hero h1 .line{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.14em}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.3em;margin-bottom:-.24em}
 .hero h1 .line>span{display:inline-block}
 .hero h1 .swoosh{position:relative;display:inline-block}
-.hero h1 .swoosh svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.38em;overflow:visible}
+.hero h1 .swoosh svg{position:absolute;left:-2%;bottom:-.21em;width:104%;height:.38em;overflow:visible}
 .hero .lead{margin:0 auto 34px;text-align:center}
 .tagline{display:flex;justify-content:center;align-items:baseline;gap:.35em;font-size:clamp(20px,2vw,28px);font-weight:700;color:var(--ink);margin:-6px 0 14px;letter-spacing:-.02em}
 .rotator{display:inline-grid;justify-items:start;height:1.3em;overflow:hidden;color:var(--royal);font-weight:700;position:relative}
@@ -1178,7 +1178,7 @@ form.enquiry label[hidden]{display:none}
 .lang a:hover{color:var(--royal)}
 .lang a[aria-current]{background:var(--ink);color:#fff}
 :lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:0;line-height:1.25}
-:lang(zh) .hero h1 .line{padding-bottom:.08em}
+
 :lang(zh) p,:lang(zh) li{line-height:1.75}
 @media (max-width:1100px){.lang{margin-left:auto}.nav-in{gap:14px}.burger{margin-left:0}}
 @media (max-width:640px){.lang a{min-width:42px;height:44px;padding:0 7px;font-size:14px}.nav-in{width:calc(100% - 28px)}}
