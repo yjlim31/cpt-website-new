@@ -18,7 +18,7 @@
 ],
 [
 "'Logistics'",
-"'运输安排'"
+"'后勤安排'"
 ],
 [
 "'Safety'",
@@ -38,7 +38,7 @@
 ],
 [
 "'Trust walk'",
-"'信任之路'"
+"'信任挑战'"
 ],
 [
 "'Talk session'",
@@ -46,11 +46,11 @@
 ],
 [
 "'Your company'",
-"'你的公司'"
+"'贵公司'"
 ],
 [
 "'added the client brief'",
-"'填好客户资料'"
+"'已填写客户资料'"
 ],
 [
 "'80 people'",
@@ -66,7 +66,7 @@
 ],
 [
 "'set the goal: trust & teamwork'",
-"'定下目标：信任与合作'"
+"'确定目标：信任与合作'"
 ],
 [
 "'120 people'",
@@ -74,7 +74,7 @@
 ],
 [
 "'team size changed to 120'",
-"'人数改成 120 人'"
+"'人数更新为 120 人'"
 ],
 [
 "`placed ${chipNames[i]} at ${sl.querySelector('time').textContent}`",
@@ -98,7 +98,7 @@
 ],
 [
 "'added a second facilitator to every activity'",
-"'每个活动加一位导师'"
+"'每项活动增派一位导师'"
 ],
 [
 "'filed the grant application'",
@@ -106,7 +106,7 @@
 ],
 [
 "'trainer documents ready'",
-"'培训师文件准备好'"
+"'培训师文件已备妥'"
 ],
 [
 "'attendance list for 80 people'",
@@ -118,7 +118,7 @@
 ],
 [
 "'claim documents complete'",
-"'Claim 文件完成'"
+"'申请文件已备齐'"
 ],
 [
 "'Beach resort, Johor'",
@@ -126,7 +126,7 @@
 ],
 [
 "'booked a beach resort in Johor'",
-"'订好柔佛海滩度假村'"
+"'已预订柔佛海滩度假村'"
 ],
 [
 "'2 buses for 80 people'",
@@ -134,7 +134,7 @@
 ],
 [
 "'added a third bus'",
-"'加到 3 辆巴士'"
+"'增至 3 辆巴士'"
 ],
 [
 "'2 first-aiders on site'",
@@ -146,7 +146,7 @@
 ],
 [
 "'a third first-aider for 120 people'",
-"'120 人，加到 3 位急救员'"
+"'120 人，增至 3 位急救员'"
 ],
 [
 "'shared photos from the last programme'",
@@ -166,7 +166,7 @@
 ],
 [
 "'What should change'",
-"'想改善什么'"
+"'活动目标'"
 ],
 [
 "'Facilitator ✓'",
@@ -208,7 +208,7 @@
 ],
 [
 "<b>Your privacy</b> This site uses only what it needs to work. Optional analytics or marketing cookies run only if you allow them.",
-"<b>你的私隐</b> 本网站只使用必要的功能。分析或行销 Cookie 要你同意才会启用。"
+"<b>您的私隐</b> 本网站只使用必要的功能。分析或行销 Cookie 须经您同意才会启用。"
 ],
 [
 ">Privacy Notice<",
@@ -220,7 +220,7 @@
 ],
 [
 ">Necessary only<",
-">只用必要的<"
+">仅限必要<"
 ],
 [
 ">Settings<",
@@ -232,11 +232,11 @@
 ],
 [
 "Choose which cookies this site may use. You can change this at any time from \"Cookie settings\" at the bottom of every page.",
-"选择本网站可以使用哪些 Cookie。你可以随时在每页最下面的“Cookie 设置”更改。"
+"选择本网站可以使用哪些 Cookie。您可随时在每页底部的“Cookie 设置”更改。"
 ],
 [
 "<b>Necessary</b> Keeps the site working and remembers this choice. Always on.",
-"<b>必要</b> 让网站正常运作，并记住你的选择。一直开启。"
+"<b>必要</b> 让网站正常运作，并记住您的选择。始终开启。"
 ],
 [
 "<b>Analytics</b> Helps us see how visitors use the site. Not used at the moment.",

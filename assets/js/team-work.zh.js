@@ -8,7 +8,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
   const roles = [['销售主管', '#e11d48'], ['活动设计', '#2563eb'], ['带队导师', '#0f766e'],
-    ['HRD Corp 申请', '#ea580c'], ['运输安排', '#0891b2'], ['安全', '#15803d'], ['摄影师', '#be185d']];
+    ['HRD Corp 申请', '#ea580c'], ['后勤安排', '#0891b2'], ['安全', '#15803d'], ['摄影师', '#be185d']];
   const arrow = c => `<svg viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 1.8L9 20z" fill="${c}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   const cur = roles.map(([n, c]) => {
     const el = document.createElement('div'); el.className = 'tw-cur';
@@ -24,7 +24,7 @@
     return { el, hx: 18 + [0, 98, 186, 316][i], hy: 434, x: 0, y: 0 };
   });
   // spare activities that stay in the library, so it never empties
-  [['沙滩游戏', 18], ['信任之路', 118], ['分享会', 210]].forEach(([n, x]) => { const el = document.createElement('div'); el.className = 'tw-chip spare'; el.textContent = n; el.style.transform = `translate(${x}px,434px)`; win.insertBefore(el, win.firstChild); });
+  [['沙滩游戏', 18], ['信任挑战', 118], ['分享会', 210]].forEach(([n, x]) => { const el = document.createElement('div'); el.className = 'tw-chip spare'; el.textContent = n; el.style.transform = `translate(${x}px,434px)`; win.insertBefore(el, win.firstChild); });
   const slots = [...win.querySelectorAll('.tw-slot')], checks = [...win.querySelectorAll('.tw-chk')];
   const thumbs = [...win.querySelectorAll('.tw-thumb')], opts = [...$('ddOpts').children];
 
@@ -83,13 +83,13 @@
 
   // ---- every role's work, all at once ----
   async function sales(id) {
-    await type(SL, $('fCo'), '你的公司', id); log(SL, '填好客户资料');
+    await type(SL, $('fCo'), '贵公司', id); log(SL, '已填写客户资料');
     await type(SL, $('fSize'), '80 人', id);
     await type(SL, $('fDate'), '3月14日', id);
-    await type(SL, $('fGoal'), '信任与合作', id); log(SL, '定下目标：信任与合作');
+    await type(SL, $('fGoal'), '信任与合作', id); log(SL, '确定目标：信任与合作');
     await wander(SL, slots[0], id, 1, 900); await sleep(2600);
     // the client calls back: more people are coming
-    await type(SL, $('fSize'), '120 人', id, true); log(SL, '人数改成 120 人');
+    await type(SL, $('fSize'), '120 人', id, true); log(SL, '人数更新为 120 人');
     await wander(SL, slots[1], id, 2, 1000);
   }
   async function designer(id) {
@@ -121,18 +121,18 @@
       await go(FA, slots[i], 420, id, .86); await click(FA);
       const t = slots[i].querySelector('.tag'); t.textContent = '2 位导师 ✓'; t.classList.add('up'); setTimeout(() => t.classList.remove('up'), 300);
     }
-    log(FA, '每个活动加一位导师');
+    log(FA, '每项活动增派一位导师');
   }
   async function claim(id) {
     await sleep(600);
     await tick(HC, 0, id); log(HC, '提交津贴申请');
     await wander(HC, $('fCo'), id, 1, 900);
-    await tick(HC, 1, id); log(HC, '培训师文件准备好');
+    await tick(HC, 1, id); log(HC, '培训师文件已备妥');
     await sleep(500); await tick(HC, 2, id); log(HC, '80 人出席名单');
     await until(resized, id); await sleep(1800);
     checks[2].classList.remove('on'); $('twProg').style.width = '50%'; await sleep(450);
     await tick(HC, 2, id); log(HC, '出席名单更新到 120 人');
-    await sleep(1100); await tick(HC, 3, id); log(HC, 'Claim 文件完成');
+    await sleep(1100); await tick(HC, 3, id); log(HC, '申请文件已备齐');
   }
   async function logistics(id) {
     await sleep(1000);
@@ -140,10 +140,10 @@
     $('ddVenue').classList.add('open'); $('ddOpts').classList.add('open');
     for (const i of [0, 2, 1]) { await go(LO, opts[i], 420, id, .6); opts.forEach(o => o.classList.remove('hl')); opts[i].classList.add('hl'); await sleep(260); }
     await click(LO); $('ddVenue').firstChild.textContent = '柔佛海滩度假村'; $('ddVenue').className = 'tw-dd val'; $('ddOpts').classList.remove('open');
-    log(LO, '订好柔佛海滩度假村');
+    log(LO, '已预订柔佛海滩度假村');
     await bump(LO, $('nBus'), id, 2); log(LO, '80 人安排 2 辆巴士');
     await until(resized, id); await sleep(500);
-    await bump(LO, $('nBus'), id, 1); log(LO, '加到 3 辆巴士');
+    await bump(LO, $('nBus'), id, 1); log(LO, '增至 3 辆巴士');
   }
   async function safety(id) {
     await sleep(1800);
@@ -152,7 +152,7 @@
     await go(SA, slots[1], 700, id, .5); slots[1].style.setProperty('--c', SA.c); slots[1].classList.add('ping'); await click(SA);
     log(SA, '造木筏安全检查：救生衣'); await sleep(500); slots[1].classList.remove('ping');
     await until(resized, id); await sleep(900);
-    await bump(SA, $('nAid'), id, 1); log(SA, '120 人，加到 3 位急救员');
+    await bump(SA, $('nAid'), id, 1); log(SA, '120 人，增至 3 位急救员');
   }
   async function photographer(id) {
     await sleep(1400);
@@ -169,7 +169,7 @@
     stage.classList.remove('tw-done'); card.classList.remove('tw-ended');
     $('twTitle').className = 'tw-title'; $('twHead').className = 'tw-head'; $('twFeed').className = 'tw-feed'; win.classList.remove('in');
     $('twLines').innerHTML = ''; $('twPct').textContent = '0%'; $('twBar').style.width = '0';
-    [['fCo', '公司名称'], ['fSize', '人数'], ['fDate', '选日期'], ['fGoal', '想改善什么']].forEach(([i, p]) => { $(i).className = 'tw-f'; $(i).innerHTML = `<span class="ph">${p}</span>`; });
+    [['fCo', '公司名称'], ['fSize', '人数'], ['fDate', '选日期'], ['fGoal', '活动目标']].forEach(([i, p]) => { $(i).className = 'tw-f'; $(i).innerHTML = `<span class="ph">${p}</span>`; });
     slots.forEach(s => { s.className = 'tw-slot'; s.querySelector('.nm').textContent = ''; const t = s.querySelector('.tag'); t.className = 'tag'; t.textContent = '导师 ✓'; });
     checks.forEach(c => c.classList.remove('on')); $('twProg').style.width = '0';
     $('ddVenue').className = 'tw-dd'; $('ddVenue').firstChild.textContent = '选择场地'; $('ddOpts').className = 'tw-opts'; opts.forEach(o => o.classList.remove('hl'));

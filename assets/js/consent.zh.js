@@ -33,10 +33,10 @@
     banner = document.createElement('section');
     banner.className = 'cc-banner'; banner.setAttribute('aria-label', 'Cookie 选择');
     banner.innerHTML = `
-      <p class="cc-text"><b>你的私隐</b> 本网站只使用必要的功能。分析或行销 Cookie 要你同意才会启用。 <a href="${privacy}">私隐声明（英文）</a> · <a href="${privacy}#bm" lang="ms">Notis Privasi</a></p>
+      <p class="cc-text"><b>您的私隐</b> 本网站只使用必要的功能。分析或行销 Cookie 须经您同意才会启用。 <a href="${privacy}">私隐声明（英文）</a> · <a href="${privacy}#bm" lang="ms">Notis Privasi</a></p>
       <div class="cc-btns">
         <button type="button" class="cc-btn" data-cc="all">全部接受</button>
-        <button type="button" class="cc-btn" data-cc="necessary">只用必要的</button>
+        <button type="button" class="cc-btn" data-cc="necessary">仅限必要</button>
         <button type="button" class="cc-link" data-cc="settings">设置</button>
       </div>`;
     document.body.appendChild(banner);
@@ -57,8 +57,8 @@
       dialog.innerHTML = `
         <div class="cc-dialog" role="dialog" aria-modal="true" aria-labelledby="ccTitle">
           <h2 id="ccTitle">Cookie 设置</h2>
-          <p>选择本网站可以使用哪些 Cookie。你可以随时在每页最下面的“Cookie 设置”更改。</p>
-          <label class="cc-row"><span><b>必要</b> 让网站正常运作，并记住你的选择。一直开启。</span><input type="checkbox" checked disabled></label>
+          <p>选择本网站可以使用哪些 Cookie。您可随时在每页底部的“Cookie 设置”更改。</p>
+          <label class="cc-row"><span><b>必要</b> 让网站正常运作，并记住您的选择。始终开启。</span><input type="checkbox" checked disabled></label>
           <label class="cc-row"><span><b>分析</b> 帮助我们了解访客如何使用网站。目前没有使用。</span><input type="checkbox" id="ccAnalytics"></label>
           <label class="cc-row"><span><b>行销</b> 用来了解广告效果。目前没有使用。</span><input type="checkbox" id="ccMarketing"></label>
           <div class="cc-btns">
