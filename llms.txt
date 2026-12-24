@@ -1,6 +1,6 @@
 # CPT Development
 
-> Team building company that works anywhere in Malaysia, including Kuala Lumpur, Selangor, Penang, Melaka and Johor. Office in Iskandar Puteri, Johor Bahru (CPT Training Development Sdn. Bhd.). Registered HRD Corp (formerly HRDF) training provider with 8+ years of experience and 300+ organisations served. Runs programmes across Malaysia.
+> Team building company that works anywhere in Malaysia, including Kuala Lumpur, Selangor, Penang, Melaka and Johor. Office in Iskandar Puteri, Johor Bahru (CPT Training Development Sdn. Bhd.). Registered HRD Corp (formerly HRDF) training provider with 8+ years of experience and 300+ organisations served. Runs programmes across Malaysia and arranges them from start to finish: resort or hotel booking, buses, meals, matching team T-shirts, programme design, trainers on the day and HRD Corp claim documents. Clients can choose their own resort or hotel, or ask CPT to suggest one.
 
 - WhatsApp: +60 18-970 8823 (hall rental: +60 18-760 3066)
 - Email: contact@cpttraining.my
@@ -22,7 +22,7 @@
 - [First Aid Training, CPR & AED Course in Johor Bahru | CPT](https://yjlim31.github.io/cpt-website-new/first-aid-cpr-aed.html): First aid training with hands-on CPR and AED practice for workplaces in Johor Bahru. Led by qualified instructors, HRD Corp claimable.
 - [Training Room & Event Space Rental in Johor Bahru (JB) | CPT](https://yjlim31.github.io/cpt-website-new/hall-rental.html): Training room and event space rental in Iskandar Puteri, Johor Bahru. Up to 30 people classroom style or 50 theatre style, half or full day.
 - [How to Claim HRDF (HRD Corp) for Team Building | CPT Guide](https://yjlim31.github.io/cpt-website-new/hrd-corp-claim-guide.html): A simple guide to claiming HRD Corp (formerly HRDF) for team building and training: who can claim, the steps, the documents and common mistakes.
-- [Team Building Malaysia | HRD Corp (HRDF) Claimable | CPT](https://yjlim31.github.io/cpt-website-new/): Team building company in Malaysia, based in Johor Bahru (JB). Team building, company trips and training in JB, KL, Melaka, Penang and beyond, HRDF claimable.
+- [Team Building Malaysia | HRD Corp (HRDF) Claimable | CPT](https://yjlim31.github.io/cpt-website-new/): Team building company in Malaysia, based in JB. We arrange it all: hotel, buses, meals, T-shirts and programme, in KL, Penang, Melaka and more. HRDF claimable.
 - [Leadership Camp (2D1N) in Malaysia, HRD Corp Claimable | CPT](https://yjlim31.github.io/cpt-website-new/leadership-boot-camp.html): A 2-day, 1-night outdoor leadership camp for 15 to 100 managers and future leaders, with challenges and campfire debriefs. HRD Corp claimable.
 - [NLP Leadership Training in Johor Bahru | CPT Development](https://yjlim31.github.io/cpt-website-new/leadership-nlp.html): NLP leadership training in Johor Bahru, led by certified trainers. Build a growth mindset and communicate with influence. HRD Corp claimable.
 - [MBTI Leadership Training in Johor Bahru | CPT Development](https://yjlim31.github.io/cpt-website-new/mbti-leadership.html): MBTI leadership training for managers and team leaders in Johor Bahru. Understand your style and lead different personalities. HRD Corp claimable.
@@ -35,7 +35,7 @@
 
 ## 中文页面 (Chinese pages)
 
-- [Team Building 公司，全马都能办｜HRDF 可申请｜CPT](https://yjlim31.github.io/cpt-website-new/zh/): 全马 Team Building 公司，总部在新山（JB）。新山、吉隆坡、马六甲、槟城等地都可以办，也策划公司旅行、家庭日和企业培训，HRD Corp（HRDF）可申请。
+- [Team Building 公司，全马都能办｜HRDF 可申请｜CPT](https://yjlim31.github.io/cpt-website-new/zh/): 全马 Team Building 公司，总部在新山（JB）。酒店、巴士、餐饮、团队 T 恤和活动一条龙包办，吉隆坡、马六甲、槟城等地都可以办，HRD Corp（HRDF）可申请。
 - [关于 CPT Development｜马来西亚 Team Building 与企业培训公司](https://yjlim31.github.io/cpt-website-new/zh/about.html): CPT Development 是柔佛依斯干达公主城的 HRD Corp 注册培训机构，8 年以上经验，服务全马 300 多家公司与机构。认识我们的团队。
 - [全马 Team Building 活动｜新山、吉隆坡、马六甲、槟城｜CPT](https://yjlim31.github.io/cpt-website-new/zh/team-building.html): 五种 Team Building 活动，适合 15 至 500 人，新山、迪沙鲁、马六甲、吉隆坡、槟城等全马各地都可以办，HRD Corp（HRDF）可申请。一个工作日内报价。
 - [公司旅行、家庭日与年度晚宴策划｜全马｜CPT](https://yjlim31.github.io/cpt-website-new/zh/corporate-retreat.html): 全马公司旅行、企业会议、家庭日和年度晚宴，从场地、交通、餐饮到司仪和游戏，由 CPT Development 全程策划。

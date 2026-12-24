@@ -1208,10 +1208,19 @@ form.enquiry label[hidden]{display:none}
   .j-step:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-58px;height:40px;border-left:3.5px dotted var(--royal);opacity:.6}
 }
 
-/* where we run programmes */
-.where{margin-top:clamp(44px,5vw,72px);text-align:center}
-.where h3{font-size:clamp(24px,2.3vw,34px);color:var(--ink);letter-spacing:-.02em}
-.where p{margin-top:8px;font-size:clamp(16px,1.25vw,18px);color:#36405f}
-.where ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 0;padding:0}
-.where li{padding:11px 20px;border-radius:10px;background:#e8f1fe;color:var(--royal);font-weight:700;font-size:16.5px}
+/* you choose the place, we arrange everything */
+.where{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(28px,4vw,56px);border-radius:24px;background:#e8f1fe;text-align:left}
+.where-sec .where{margin-top:0;margin-bottom:clamp(44px,5vw,72px)}
+.where h2,.where h3{font-size:clamp(26px,2.7vw,40px);line-height:1.15;color:var(--ink);letter-spacing:-.02em;text-wrap:balance}
+.where p{margin-top:14px;font-size:clamp(16px,1.25vw,18px);line-height:1.6;color:#36405f}
+.where ul{list-style:none;margin:0;padding:0}
+.where-states{display:flex;flex-wrap:wrap;gap:8px}
+.where .where-states{margin-top:20px}
+.where-states li{padding:7px 14px;border-radius:9px;background:#fff;color:var(--royal);font-weight:700;font-size:15px}
+.where-list li{position:relative;padding:13px 0 13px 40px;font-weight:700;font-size:clamp(16px,1.3vw,18.5px);color:var(--ink);border-bottom:1px solid rgba(20,70,200,.14)}
+.where-list li:last-child{border-bottom:0}
+.where-list li::before{content:"";position:absolute;left:0;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:7px;background:var(--lime)}
+.where-list li::after{content:"";position:absolute;left:9px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;rotate:45deg}
+@media (max-width:800px){.where{grid-template-columns:1fr}}
 .foot-where{margin-top:12px}
+.story h3,.why-head h2{text-wrap:balance}
