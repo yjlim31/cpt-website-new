@@ -3,7 +3,7 @@ Run from the site root after changing any English page:  python3 tools/build_zh.
 Wording lives in tools/zh.json (English text -> Malaysian Chinese). Text without an entry stays in English and is listed."""
 import re, json, glob, os, copy
 # WhatsApp opening line where the page title does not fit the sentence
-WA = {'about.html': '贵公司的服务', 'faq.html': '贵公司的服务', 'hrd-corp-claim-guide.html': '怎样用 HRD Corp 申请团建'}
+WA = {'index.html': '团建活动的价格', 'about.html': '贵公司的服务', 'faq.html': '贵公司的服务', 'hrd-corp-claim-guide.html': '怎样用 HRD Corp 申请团建'}
 from urllib.parse import quote, unquote
 from bs4 import BeautifulSoup, Comment, Doctype
 B = re.search(r'rel="canonical" href="([^"]+)"', open('index.html').read())[1]

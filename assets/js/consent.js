@@ -32,13 +32,16 @@
     banner = document.createElement('section');
     banner.className = 'cc-banner'; banner.setAttribute('aria-label', 'Cookie choice');
     banner.innerHTML = `
-      <p class="cc-text"><b>Your privacy</b> This site uses only what it needs to work. Optional analytics or marketing cookies run only if you allow them. <a href="${privacy}">Privacy Notice</a> · <a href="${privacy}#bm" lang="ms">Notis Privasi</a></p>
+      <p class="cc-text"><span class="cc-long"><b>Your privacy</b> This site uses only what it needs to work. Optional analytics or marketing cookies run only if you allow them.</span><span class="cc-short">Allow optional cookies?</span> <a href="${privacy}">Privacy Notice</a> · <a href="${privacy}#bm" lang="ms">Notis Privasi</a></p>
       <div class="cc-btns">
         <button type="button" class="cc-btn" data-cc="all">Accept all</button>
         <button type="button" class="cc-btn" data-cc="necessary">Necessary only</button>
         <button type="button" class="cc-link" data-cc="settings">Settings</button>
       </div>`;
     document.body.appendChild(banner);
+    // keep the floating WhatsApp button above the banner on phones
+    document.documentElement.classList.add('cc-open');
+    document.documentElement.style.setProperty('--cc-h', banner.offsetHeight + 'px');
     banner.addEventListener('click', e => {
       const b = e.target.closest('[data-cc]'); if (!b) return;
       if (b.dataset.cc === 'all') { save(true, true); hideBanner(); }
@@ -46,7 +49,7 @@
       else openSettings();
     });
   }
-  function hideBanner() { if (banner) { banner.remove(); banner = null; } }
+  function hideBanner() { if (banner) { banner.remove(); banner = null; document.documentElement.classList.remove('cc-open'); } }
 
   function openSettings() {
     lastFocus = document.activeElement;

@@ -33,13 +33,16 @@
     banner = document.createElement('section');
     banner.className = 'cc-banner'; banner.setAttribute('aria-label', 'Cookie 选择');
     banner.innerHTML = `
-      <p class="cc-text"><b>您的私隐</b> 本网站只使用必要的功能。分析或行销 Cookie 须经您同意才会启用。 <a href="${privacy}">私隐声明（英文）</a> · <a href="${privacy}#bm" lang="ms">Notis Privasi</a></p>
+      <p class="cc-text"><span class="cc-long"><b>您的私隐</b> 本网站只使用必要的功能。分析或行销 Cookie 须经您同意才会启用。</span><span class="cc-short">允许可选 Cookie 吗？</span> <a href="${privacy}">私隐声明（英文）</a> · <a href="${privacy}#bm" lang="ms">Notis Privasi</a></p>
       <div class="cc-btns">
         <button type="button" class="cc-btn" data-cc="all">全部接受</button>
         <button type="button" class="cc-btn" data-cc="necessary">仅限必要</button>
         <button type="button" class="cc-link" data-cc="settings">设置</button>
       </div>`;
     document.body.appendChild(banner);
+    // keep the floating WhatsApp button above the banner on phones
+    document.documentElement.classList.add('cc-open');
+    document.documentElement.style.setProperty('--cc-h', banner.offsetHeight + 'px');
     banner.addEventListener('click', e => {
       const b = e.target.closest('[data-cc]'); if (!b) return;
       if (b.dataset.cc === 'all') { save(true, true); hideBanner(); }
@@ -47,7 +50,7 @@
       else openSettings();
     });
   }
-  function hideBanner() { if (banner) { banner.remove(); banner = null; } }
+  function hideBanner() { if (banner) { banner.remove(); banner = null; document.documentElement.classList.remove('cc-open'); } }
 
   function openSettings() {
     lastFocus = document.activeElement;
