@@ -1251,3 +1251,8 @@ form.enquiry label[hidden]{display:none}
 .shift .m-after .mcard{box-shadow:none}
 .shift .m-logo{width:clamp(92px,10vw,146px);box-shadow:0 0 0 8px rgba(255,255,255,.55),0 22px 44px -12px rgba(10,26,74,.5)}
 @media (max-width:700px){.shift .m-stage{--mw:280px}html[lang^="zh"] .shift h2{font-size:32px;word-break:keep-all}}
+.hero .lead>span{display:block;text-wrap:balance}
+.hero .lead>span:first-child{font-weight:700;color:#fff}
+.hero .lead>span+span{margin-top:6px}
+@media (min-width:801px){.hero .lead:has(>span){max-width:none}}
+html[lang^="zh"] :is(.story h3,.hero .lead>span){word-break:keep-all;overflow-wrap:anywhere}
