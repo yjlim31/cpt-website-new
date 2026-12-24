@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yjlim31.github.io/cpt-website-new/sitemap.xml
