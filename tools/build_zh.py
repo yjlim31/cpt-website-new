@@ -68,7 +68,7 @@ for f in pages:
             if ty == 'Service': m['description'] = d
             if ty in ('FAQPage', 'Service'): m['inLanguage' if ty == 'FAQPage' else 'availableLanguage'] = 'zh-MY'
             if ty == 'Service': m.pop('availableLanguage'); m['provider'] = n['provider']
-            n.clear(); n.update(m) if m is not n else None
+            if m is not n: n.clear(); n.update(m)
         j.string = json.dumps(g, ensure_ascii=False)
     l = b.find('div', class_='lang'); l['aria-label'] = '语言'; en, zh = l.find_all('a')
     en['href'] = '../' + f; en['hreflang'] = 'en-MY'; del en['aria-current']; zh['href'] = f; zh['aria-current'] = 'true'; del zh['hreflang']
