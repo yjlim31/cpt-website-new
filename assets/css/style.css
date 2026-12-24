@@ -1301,3 +1301,22 @@ html[lang^="zh"] .where :is(h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 .sub-hero .lead,.center>.sub{text-wrap:balance}
 :lang(zh) :is(main p,main li,main span){text-wrap:pretty}
 .hero .lead>span,.sub-hero .lead{text-wrap:balance}
+
+/* trainer fee */
+.fee{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px;margin-top:44px}
+.fee>div{border-radius:22px;padding:clamp(24px,2.4vw,36px);border:1px solid var(--line);background:#fff}
+.fee .fee-main{background:var(--ink);border-color:var(--ink);color:#fff}
+.fee-num{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.fee-num b{font-family:"Poppins",sans-serif;font-size:clamp(50px,5vw,72px);line-height:1;color:var(--lime);letter-spacing:-.02em}
+.fee-num span{font-size:20px;font-weight:700}
+.fee-for{font-weight:700;font-size:18px;margin:14px 0 10px}
+.fee-main p:not(.fee-num):not(.fee-for){font-size:16.5px;line-height:1.6;color:#d5def5;margin-bottom:24px}
+.fee-col h3{font-size:clamp(21px,1.7vw,25px);margin-bottom:10px}
+.fee-col ul{list-style:none;margin:0;padding:0}
+.fee-col li{position:relative;padding:10px 0 10px 34px;font-size:17px;line-height:1.45;color:var(--ink)}
+.fee-col li::before{content:"";position:absolute;left:5px;top:14px;width:7px;height:13px;border:solid var(--royal);border-width:0 2.5px 2.5px 0;rotate:45deg}
+.fee-not li::before{left:2px;top:21px;width:14px;height:0;border-width:0 0 2.5px;border-color:var(--muted);rotate:0deg}
+.fee-col p{margin-top:12px;padding-top:14px;border-top:1px solid var(--line);font-size:16px;color:var(--muted)}
+.fee-terms{margin-top:20px;font-size:15px;line-height:1.6;color:var(--muted)}
+@media (max-width:1000px){.fee{grid-template-columns:1fr 1fr}.fee .fee-main{grid-column:1/-1}}
+@media (max-width:640px){.fee{grid-template-columns:1fr}}
