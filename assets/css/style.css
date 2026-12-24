@@ -1207,3 +1207,11 @@ form.enquiry label[hidden]{display:none}
   .j-step{position:relative}
   .j-step:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-58px;height:40px;border-left:3.5px dotted var(--royal);opacity:.6}
 }
+
+/* where we run programmes */
+.where{margin-top:clamp(44px,5vw,72px);text-align:center}
+.where h3{font-size:clamp(24px,2.3vw,34px);color:var(--ink);letter-spacing:-.02em}
+.where p{margin-top:8px;font-size:clamp(16px,1.25vw,18px);color:#36405f}
+.where ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 0;padding:0}
+.where li{padding:11px 20px;border-radius:10px;background:#e8f1fe;color:var(--royal);font-weight:700;font-size:16.5px}
+.foot-where{margin-top:12px}
