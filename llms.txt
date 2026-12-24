@@ -1,0 +1,60 @@
+# CPT Development
+
+> Team building company that works anywhere in Malaysia, including Kuala Lumpur, Selangor, Penang, Melaka and Johor. Office in Iskandar Puteri, Johor Bahru (CPT Training Development Sdn. Bhd.). Registered HRD Corp (formerly HRDF) training provider with 8+ years of experience and 300+ organisations served. Runs programmes across Malaysia and manages the full event: resort or hotel booking, bus transport, meals, customised team T-shirts, programme design, certified trainers and HRD Corp claim documents. Clients can choose their own resort or hotel, or ask CPT to suggest one.
+
+- WhatsApp: +60 18-970 8823 (hall rental: +60 18-760 3066)
+- Email: contact@cpttraining.my
+- Address: B0321, Blok B, Eko Galleria, Persiaran Eko Botani, Taman Eko Botani, 79100 Iskandar Puteri, Johor
+
+## Pages
+
+- [About CPT Development | Team Building Company in Malaysia](https://yjlim31.github.io/cpt-website-new/about.html): About CPT Development: a Malaysian team building and HRD Corp training provider in Iskandar Puteri, Johor. Meet our team and our Golden Bull Award 2025 story.
+- [AI Training Course in Johor Bahru (HRD Corp Claimable) | CPT](https://yjlim31.github.io/cpt-website-new/ai-training.html): Hands-on AI training for business owners, marketing and admin teams in Johor Bahru. 1 to 2 days, 10 to 40 participants, HRD Corp claimable.
+- [Company Annual Dinner Organiser in Malaysia | CPT](https://yjlim31.github.io/cpt-website-new/annual-dinner.html): Annual dinner organiser across Malaysia: theme, stage, emcee, awards, lucky draw and performances for 20 to 500 guests, planned and run for you.
+- [Business Coach in Johor Bahru | 1-on-1 Coaching | CPT](https://yjlim31.github.io/cpt-website-new/business-coaching.html): 1-on-1 business coaching in Johor Bahru or online: six private sessions with an ICF-certified coach for business owners and leaders.
+- [Annual Company Retreat & Company Trip Planner, Malaysia | CPT](https://yjlim31.github.io/cpt-website-new/company-retreat.html): A facilitated company retreat over 1 to 3 days: review the year, set clear goals and plan ahead. At hotels and resorts anywhere in Malaysia.
+- [Company Trip, Retreat & Family Day Organiser, Malaysia | CPT](https://yjlim31.github.io/cpt-website-new/corporate-retreat.html): Company trips, corporate retreats, family days and annual dinners planned end to end anywhere in Malaysia by CPT Development, based in Johor.
+- [Corporate Sport Day Organiser in Malaysia | CPT](https://yjlim31.github.io/cpt-website-new/corporate-sport-day.html): Corporate sport day organiser across Malaysia for 30 to 500 people. Relays, tug of war, telematch and a live scoreboard. HRD Corp claimable.
+- [Corporate Training in Johor Bahru, HRD Corp Claimable | CPT](https://yjlim31.github.io/cpt-website-new/corporate-training.html): Corporate training in Johor Bahru: AI, first aid and CPR, MBTI, NLP leadership and coaching. In-house or at our Iskandar Puteri training hall.
+- [Treasure Hunt Team Building in Malaysia | Discovery Quest | CPT](https://yjlim31.github.io/cpt-website-new/discovery-quest.html): Outdoor treasure hunt team building for 15 to 300 people: maps, clues, riddles and hidden checkpoints. HRD Corp (HRDF) claimable, across Malaysia.
+- [Company Family Day Organiser in Malaysia | CPT Development](https://yjlim31.github.io/cpt-website-new/family-day.html): Company family day organiser across Malaysia. Games for every age, food and prizes for 50 to 500+ guests at parks, resorts and water parks.
+- [FAQ | Team Building Malaysia, HRDF & Training | CPT Development](https://yjlim31.github.io/cpt-website-new/faq.html): Answers to common questions about team building across Malaysia, corporate retreats, HRD Corp (HRDF) claims, training courses and hall rental in Johor.
+- [First Aid Training, CPR & AED Course in Johor Bahru | CPT](https://yjlim31.github.io/cpt-website-new/first-aid-cpr-aed.html): First aid training with hands-on CPR and AED practice for workplaces in Johor Bahru. Led by qualified instructors, HRD Corp claimable.
+- [Training Room & Event Space Rental in Johor Bahru (JB) | CPT](https://yjlim31.github.io/cpt-website-new/hall-rental.html): Training room and event space rental in Iskandar Puteri, Johor Bahru. Up to 30 people classroom style or 50 theatre style, half or full day.
+- [How to Claim HRDF (HRD Corp) for Team Building | CPT Guide](https://yjlim31.github.io/cpt-website-new/hrd-corp-claim-guide.html): How to claim HRD Corp (HRDF) for team building and training in Malaysia: the e-TRiS grant, 14-day rule, documents, JD14 and allowance claims, step by step.
+- [Team Building Malaysia | HRD Corp (HRDF) Claimable | CPT](https://yjlim31.github.io/cpt-website-new/): Team building company in Malaysia, based in JB. We arrange it all: hotel, buses, meals, T-shirts and programme, in KL, Penang, Melaka and more. HRDF claimable.
+- [Leadership Camp (2D1N) in Malaysia, HRD Corp Claimable | CPT](https://yjlim31.github.io/cpt-website-new/leadership-boot-camp.html): A 2-day, 1-night outdoor leadership camp for small groups of 10 to 30 managers and future leaders, with challenges and campfire debriefs. HRD Corp claimable.
+- [NLP Leadership Training in Johor Bahru | CPT Development](https://yjlim31.github.io/cpt-website-new/leadership-nlp.html): NLP leadership training in Johor Bahru, led by certified trainers. Build a growth mindset and communicate with influence. HRD Corp claimable.
+- [MBTI Leadership Training in Johor Bahru | CPT Development](https://yjlim31.github.io/cpt-website-new/mbti-leadership.html): MBTI leadership training for managers and team leaders in Johor Bahru. Understand your style and lead different personalities. HRD Corp claimable.
+- [Personality & Talent Test (Fingerprint Analysis), Johor | CPT](https://yjlim31.github.io/cpt-website-new/personality-talents.html): Fingerprint-based personality and talent analysis in Johor Bahru for individuals and companies, with a report and one-to-one consultation.
+- [Points of You® Workshop in Johor Bahru | CPT Development](https://yjlim31.github.io/cpt-website-new/points-of-you.html): A Points of You® workshop in Johor Bahru led by a certified practitioner. Photo cards and guided questions that open honest team conversations.
+- [Privacy Notice (PDPA) | CPT Development](https://yjlim31.github.io/cpt-website-new/privacy.html): How CPT Training Development Sdn. Bhd. collects, uses and protects personal data under the Personal Data Protection Act 2010, in English and Bahasa Malaysia.
+- [Team Building Activities in Malaysia: JB, KL, Melaka, Penang | CPT](https://yjlim31.github.io/cpt-website-new/team-building.html): Five team building programmes for 10 to 500 people, run anywhere in Malaysia: JB, Desaru, Melaka, KL, Penang. HRD Corp (HRDF) claimable. Quote in one working day.
+- [Company Values Team Building in Malaysia | Values in Action | CPT](https://yjlim31.github.io/cpt-website-new/values-in-action.html): Team building challenges designed around your own company values, with a facilitated debrief. Up to 300 people, across Malaysia, HRD Corp claimable.
+- [Fun Team Bonding Day in Malaysia | Wellness & Recharge | CPT](https://yjlim31.github.io/cpt-website-new/wellness-recharge-day.html): A fun team bonding day at the beach, a park or a resort: ice-breakers, games and friendly challenges. HRD Corp claimable, anywhere in Malaysia.
+
+## 中文页面 (Chinese pages)
+
+- [全马团建公司｜HRD Corp（HRDF）可申请｜CPT](https://yjlim31.github.io/cpt-website-new/zh/): CPT 是总部位于新山（JB）的全马团建公司，提供酒店、巴士、餐饮、定制团队 T 恤与活动的一站式服务，覆盖吉隆坡、雪兰莪、马六甲、槟城等地，HRD Corp（HRDF）可申请。
+- [关于 CPT Development｜马来西亚团建与企业培训公司](https://yjlim31.github.io/cpt-website-new/zh/about.html): CPT Development 是柔佛依斯干达公主城的 HRD Corp 注册培训机构，8 年以上经验，服务全马 300 多家公司与机构。认识我们的团队。
+- [全马团建活动｜新山、吉隆坡、马六甲、槟城｜CPT](https://yjlim31.github.io/cpt-website-new/zh/team-building.html): 五种团建活动，适合 10 至 500 人，新山、迪沙鲁、马六甲、吉隆坡、槟城等全马各地均可举办，HRD Corp（HRDF）可申请。一个工作日内报价。
+- [公司旅行、家庭日与年度晚宴策划｜全马｜CPT](https://yjlim31.github.io/cpt-website-new/zh/corporate-retreat.html): 全马公司旅行、企业会议、家庭日和年度晚宴，从场地、交通、餐饮到司仪和游戏，由 CPT Development 全程策划。
+- [公司旅行与年终会议策划｜全马｜CPT](https://yjlim31.github.io/cpt-website-new/zh/company-retreat.html): 1 至 3 天的年度公司旅行会议：回顾过去一年，制定来年目标。可在全马各地的酒店或度假村举办，适合 20 至 500 人。
+- [公司年度晚宴策划｜全马 Annual Dinner｜CPT](https://yjlim31.github.io/cpt-website-new/zh/annual-dinner.html): 全马公司年度晚宴策划：主题、舞台、司仪、颁奖、幸运抽奖和表演，适合 20 至 500 人，由我们全程安排。
+- [公司家庭日策划｜全马 Family Day｜CPT](https://yjlim31.github.io/cpt-website-new/zh/family-day.html): 全马公司家庭日策划，适合 50 至 500 多人。各年龄层的游戏、美食和奖品，可在公园、度假村或水上乐园举办。
+- [企业运动会策划｜全马 Sport Day｜CPT](https://yjlim31.github.io/cpt-website-new/zh/corporate-sport-day.html): 全马企业运动会策划，适合 30 至 500 人：接力、拔河、Telematch 和团队运动，配合现场计分板。HRD Corp 可申请。
+- [户外寻宝团建｜全马｜CPT](https://yjlim31.github.io/cpt-website-new/zh/discovery-quest.html): 适合 15 至 300 人的户外寻宝团建，可在全马举办：地图、线索、谜题和隐藏关卡，考验合作与解难。HRD Corp（HRDF）可申请。
+- [轻松充电日 Team Bonding｜全马｜CPT](https://yjlim31.github.io/cpt-website-new/zh/wellness-recharge-day.html): 在海滩、公园或度假村放松一天：破冰游戏、团队游戏和友谊赛，舒缓压力、增进同事情谊。可在全马举办，HRD Corp 可申请。
+- [公司价值观团建｜全马｜CPT](https://yjlim31.github.io/cpt-website-new/zh/values-in-action.html): 围绕企业价值观设计的团建挑战，活动后由导师带领总结，最多 300 人，HRD Corp 可申请。
+- [两天一夜领袖训练营｜全马｜CPT](https://yjlim31.github.io/cpt-website-new/zh/leadership-boot-camp.html): 为经理和未来主管而设的两天一夜户外领袖训练营，10 至 30 人小班，有户外挑战和营火分享，HRD Corp 可申请。
+- [新山企业培训课程｜HRD Corp 可申请｜CPT](https://yjlim31.github.io/cpt-website-new/zh/corporate-training.html): 新山企业培训：AI、急救与 CPR、MBTI、NLP 和商业教练。可在贵公司或依斯干达公主城培训场地进行。
+- [新山 AI 培训课程｜HRD Corp 可申请｜CPT](https://yjlim31.github.io/cpt-website-new/zh/ai-training.html): 新山 AI 培训课程，协助企业主、市场行销与行政人员将 AI 应用于工作。1 至 2 天，10 至 40 人，HRD Corp 可申请。
+- [新山急救培训课程｜CPR 与 AED｜CPT](https://yjlim31.github.io/cpt-website-new/zh/first-aid-cpr-aed.html): 新山职场急救培训，实际练习 CPR 和使用 AED，由合格导师带领，10 至 50 人，HRD Corp 可申请。
+- [指纹性格与天赋分析｜新山｜CPT](https://yjlim31.github.io/cpt-website-new/zh/personality-talents.html): 新山指纹性格与天赋分析，适合个人和公司，提供个人报告和一对一讲解，协助企业知人善任。
+- [一对一商业教练｜新山 Business Coach｜CPT](https://yjlim31.github.io/cpt-website-new/zh/business-coaching.html): 新山一对一商业教练，与 ICF 认证教练进行六次一对一课程，适合企业主、董事和经理，可面对面或线上进行。
+- [MBTI 主管培训课程｜新山｜CPT](https://yjlim31.github.io/cpt-website-new/zh/mbti-leadership.html): 为经理、主管和组长而设的一天 MBTI 培训，认识自身领导风格，有效带领不同性格的员工。HRD Corp 可申请。
+- [NLP 主管培训课程｜新山｜CPT](https://yjlim31.github.io/cpt-website-new/zh/leadership-nlp.html): 由认证培训师带领的 NLP 主管培训，培养成长型思维，提升沟通影响力。半天至 1 天，HRD Corp 可申请。
+- [Points of You® 工作坊｜新山｜CPT](https://yjlim31.github.io/cpt-website-new/zh/points-of-you.html): 由认证导师带领的 Points of You® 工作坊，以图卡与引导式提问促进同事坦诚沟通，适合 10 至 80 人。
+- [新山培训场地与活动空间出租｜依斯干达公主城｜CPT](https://yjlim31.github.io/cpt-website-new/zh/hall-rental.html): 新山依斯干达公主城培训场地出租，课室式 30 人，剧院式 50 人，有智能白板和音响，可租半天或一天。
+- [常见问题｜团建、HRDF 与培训｜CPT](https://yjlim31.github.io/cpt-website-new/zh/faq.html): 关于全马团建、公司旅行、HRD Corp（HRDF）申请、企业培训和场地出租的常见问题。
+- [HRDF（HRD Corp）申请指南｜团建与培训｜CPT](https://yjlim31.github.io/cpt-website-new/zh/hrd-corp-claim-guide.html): HRD Corp（HRDF）团建与培训申请指南：e-TRiS grant 申请、14 天期限、所需文件、出席名单、JD14 与津贴（allowance）申请的完整流程。

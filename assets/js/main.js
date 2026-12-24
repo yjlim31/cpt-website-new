@@ -53,7 +53,7 @@
   if (mm) {
     mm.nudge = 0; mm.hold = 0; mm.hover = false;
     const step = () => { const f = mt.querySelector('.moment'); return f ? f.getBoundingClientRect().width + 20 : 300; };
-    document.querySelectorAll('.mnav').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.moment-nav .mnav').forEach(b => b.addEventListener('click', () => {
       mm.nudge -= parseFloat(b.dataset.dir) * step(); mm.hold = performance.now() + 6000;
     }));
     const row = mt.parentElement;
@@ -80,16 +80,47 @@
   });
   /* before -> CPT -> after belt: both layers move together, each half shows one version */
   const mTracks = [...document.querySelectorAll('.m-track')];
-  mTracks.forEach(t => { t.innerHTML += t.innerHTML; });
-  let mX = 0;
+  /* four copies of the cards, so wide screens never show a gap; the copies are hidden from screen readers */
+  mTracks.forEach(t => {
+    const own = [...t.children];
+    for (let i = 0; i < 3; i++) own.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); t.append(k); });
+  });
+  let mX = 0, mNudge = 0, mHold = 0, mFling = 0, mDrag = null;
+  /* visitors can move the belt themselves: arrows (forward = the way the belt runs), mouse drag or finger swipe */
+  const mStage = document.querySelector('.shift .m-stage');
+  if (mStage && mTracks.length) {
+    const cardStep = () => mTracks[0].firstElementChild.getBoundingClientRect().width + 20;
+    mStage.querySelectorAll('.mnav').forEach(b => b.addEventListener('click', () => {
+      mFling = 0; mNudge += parseFloat(b.dataset.dir) * cardStep(); mHold = performance.now() + 2500;
+    }));
+    mStage.addEventListener('pointerdown', e => {
+      if (mDrag || e.button || e.target.closest('.mnav')) return;
+      mDrag = { id: e.pointerId, x: e.clientX, t: e.timeStamp, v: 0 }; mNudge = mFling = 0;
+      mStage.setPointerCapture(e.pointerId); mStage.classList.add('dragging');
+    });
+    mStage.addEventListener('pointermove', e => {
+      if (!mDrag || e.pointerId !== mDrag.id) return;
+      const d = e.clientX - mDrag.x, dt = Math.max(e.timeStamp - mDrag.t, 1);
+      mX += d; mDrag.v = mDrag.v * 0.6 + (d / dt) * 16 * 0.4; mDrag.x = e.clientX; mDrag.t = e.timeStamp;
+    });
+    const drop = e => {
+      if (!mDrag || e.pointerId !== mDrag.id) return;
+      if (!reduce && e.type === 'pointerup' && e.timeStamp - mDrag.t < 80) mFling = Math.max(-45, Math.min(45, mDrag.v));
+      mDrag = null; mHold = performance.now() + 1500; mStage.classList.remove('dragging');
+    };
+    mStage.addEventListener('pointerup', drop); mStage.addEventListener('pointercancel', drop);
+  }
   gsap.ticker.add(() => {
     if (!mTracks.length) return;
-    const w = mTracks[0].scrollWidth / 2;
-    mX += reduce ? 0 : 0.9 + boost * 0.4;
-    if (mX >= 0) mX -= w;
+    const w = (mTracks[0].scrollWidth + 20) / 4;
+    if (mNudge) { const d = reduce || Math.abs(mNudge) < 0.5 ? mNudge : mNudge * 0.16; mX += d; mNudge -= d; }
+    if (mFling) { mX += mFling; mFling *= 0.94; if (Math.abs(mFling) < 0.3) mFling = 0; }
+    if (!reduce && !mDrag && performance.now() > mHold) mX += 1.3 + boost * 0.4;
+    while (mX >= 0) mX -= w;
+    while (mX < -w) mX += w;
     mTracks.forEach(t => { t.style.transform = `translateX(${mX}px)`; });
   });
-  mX = -(mTracks.length ? mTracks[0].scrollWidth / 2 : 0);
+  mX = -(mTracks.length ? (mTracks[0].scrollWidth + 20) / 4 : 0);
   // start right-going marquees at -w
   marquees.forEach(m => { if (m.dir > 0) m.x = -(m.el.scrollWidth / 2); });
 
@@ -224,20 +255,25 @@
 document.getElementById('enquiry')?.addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
+  // the Chinese pages send a Chinese message, using the labels the visitor saw
+  const zh = document.documentElement.lang.startsWith('zh');
+  const t = (en, cn) => zh ? cn + '：' : en + ': ';
+  const picked = n => { const r = e.target.querySelector('input[name="' + n + '"]:checked'); return r ? r.nextElementSibling.textContent.trim() : '-'; };
+  const interest = f.get('interest');
   const msg = [
-    'Hi CPT, I would like a proposal.',
-    'Interested in: ' + (f.getAll('interest').join(', ') || '-'),
-    ...(f.getAll('interest').includes('Team Building') ? ['Team building length: ' + (f.get('duration') || '-')] : []),
-    ...(f.get('interest') === 'Hall Rental' ? ['Hall rental hours: ' + (f.get('hours') || '-')] : []),
-    'Name: ' + f.get('name'), 'Company: ' + (f.get('company') || '-'),
-    'Email: ' + f.get('email'), 'Phone: ' + (f.get('phone') || '-'),
-    'Team size: ' + f.get('size'), 'Preferred month: ' + (f.get('month') || '-'),
-    'Message: ' + (f.get('message') || '-')
+    zh ? '您好 CPT，我想索取建议书与报价。' : 'Hi CPT, I would like a proposal.',
+    t('Interested in', '咨询项目') + picked('interest'),
+    ...(interest === 'Team Building' ? [t('Team building length', '活动时长') + picked('duration')] : []),
+    ...(interest === 'Hall Rental' ? [t('Hall rental hours', '租用时数') + (f.get('hours') || '-')] : []),
+    t('Name', '姓名') + f.get('name'), t('Company', '公司') + (f.get('company') || '-'),
+    t('Email', '电邮') + f.get('email'), t('Phone', '电话') + (f.get('phone') || '-'),
+    t('Team size', '人数') + e.target.querySelector('[name="size"]').selectedOptions[0].textContent, t('Preferred month', '预计月份') + (f.get('month') || '-'),
+    t('Message', '其他要求') + (f.get('message') || '-')
   ].join('\n');
   // Hall Rental has its own WhatsApp line (the number behind wa.link/j8l7nc); a short link cannot carry the message
   const line = f.get('interest') === 'Hall Rental' ? '60187603066' : '60189708823';
   const url = 'https://wa.me/' + line + '?text=' + encodeURIComponent(msg);
   const btn = e.target.querySelector('button[type=submit]');
   let w = null; try { w = window.open(url, '_blank'); } catch (_) {}
-  if (!w) { btn.outerHTML = '<a class="btn btn-primary full" href="' + url + '" target="_blank" rel="noopener">Tap to open WhatsApp <span class="ar">→</span></a>'; }
+  if (!w) { btn.outerHTML = '<a class="btn btn-primary full" href="' + url + '" target="_blank" rel="noopener">' + (zh ? '点击打开 WhatsApp' : 'Tap to open WhatsApp') + ' <span class="ar">→</span></a>'; }
 });
