@@ -1209,18 +1209,28 @@ form.enquiry label[hidden]{display:none}
 }
 
 /* you choose the place, we arrange everything */
-.where{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(28px,4vw,56px);border-radius:24px;background:#e8f1fe;text-align:left}
+.where{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:clamp(28px,3.6vw,56px);align-items:center;padding:clamp(28px,4vw,56px);border-radius:24px;background:#e8f1fe;text-align:left}
 .where-sec .where{margin-top:0;margin-bottom:clamp(44px,5vw,72px)}
 .where h2,.where h3{font-size:clamp(26px,2.7vw,40px);line-height:1.15;color:var(--ink);letter-spacing:-.02em;text-wrap:balance}
 .where p{margin-top:14px;font-size:clamp(16px,1.25vw,18px);line-height:1.6;color:#36405f}
 .where ul{list-style:none;margin:0;padding:0}
-.where-states{display:flex;flex-wrap:wrap;gap:8px}
-.where .where-states{margin-top:20px}
-.where-states li{padding:7px 14px;border-radius:9px;background:#fff;color:var(--royal);font-weight:700;font-size:15px}
 .where-list li{position:relative;padding:13px 0 13px 40px;font-weight:700;font-size:clamp(16px,1.3vw,18.5px);color:var(--ink);border-bottom:1px solid rgba(20,70,200,.14)}
-.where-list li:last-child{border-bottom:0}
 .where-list li::before{content:"";position:absolute;left:0;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:7px;background:var(--lime)}
 .where-list li::after{content:"";position:absolute;left:9px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;rotate:45deg}
 @media (max-width:800px){.where{grid-template-columns:1fr}}
 .foot-where{margin-top:12px}
 .story h3,.why-head h2{text-wrap:balance}
+.where-map{display:grid;grid-template-columns:348fr 402fr;gap:14px;align-items:center}
+.where-map svg{display:block;width:100%;height:auto;overflow:visible}
+.where-map .st path{fill:var(--royal);stroke:#e8f1fe;stroke-width:1.1;stroke-linejoin:round}
+.where-map .st .home{fill:var(--ink)}
+.where-map text{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.where-map .in text{fill:#fff}
+.where-map .map-e .in text{font-size:15px}
+.where-map .ld path{fill:none;stroke:var(--ink);stroke-width:.8;opacity:.45}
+.where-map .ld circle{fill:#fff;stroke:var(--ink);stroke-width:1}
+.where-map .pin circle{fill:var(--lime);stroke:#fff;stroke-width:2}
+.where .where-list{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px;border-top:1px solid rgba(20,70,200,.14)}
+.where .map-credit{grid-column:1/-1;margin-top:calc(-1*clamp(14px,3vw,52px));font-size:12px;color:#5a6484}
+@media (max-width:1000px){.where{grid-template-columns:1fr}}
+@media (max-width:640px){.where-map{grid-template-columns:1fr;gap:22px}.where .where-list{grid-template-columns:1fr}}
