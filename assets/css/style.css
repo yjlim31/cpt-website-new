@@ -1182,4 +1182,4 @@ form.enquiry label[hidden]{display:none}
 :lang(zh) p,:lang(zh) li{line-height:1.75}
 @media (max-width:1100px){.lang{margin-left:auto}.nav-in{gap:14px}.burger{margin-left:0}}
 @media (max-width:640px){.lang a{min-width:42px;height:44px;padding:0 7px;font-size:14px}.nav-in{width:calc(100% - 28px)}}
-@media (min-width:1001px){.pp-grid.pp-7 .pp-card:first-child{grid-column:span 2}}
+@media (min-width:1001px){.pp-grid.pp-7 .pp-card:first-child{grid-column:span 2;aspect-ratio:auto;height:100%}}
