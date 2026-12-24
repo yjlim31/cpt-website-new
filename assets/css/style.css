@@ -1321,3 +1321,4 @@ html[lang^="zh"] .where :is(h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:1000px){.fee{grid-template-columns:1fr 1fr}.fee .fee-main{grid-column:1/-1}}
 @media (max-width:640px){.fee{grid-template-columns:1fr}}
 .cg-what .cg-key{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--ice);color:var(--ink);font-weight:600}
+.fee-num .fee-from{align-self:baseline}
