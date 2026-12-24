@@ -80,16 +80,20 @@
   });
   /* before -> CPT -> after belt: both layers move together, each half shows one version */
   const mTracks = [...document.querySelectorAll('.m-track')];
-  mTracks.forEach(t => { t.innerHTML += t.innerHTML; });
+  /* four copies of the cards, so wide screens never show a gap; the copies are hidden from screen readers */
+  mTracks.forEach(t => {
+    const own = [...t.children];
+    for (let i = 0; i < 3; i++) own.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); t.append(k); });
+  });
   let mX = 0;
   gsap.ticker.add(() => {
     if (!mTracks.length) return;
-    const w = mTracks[0].scrollWidth / 2;
+    const w = (mTracks[0].scrollWidth + 20) / 4;
     mX += reduce ? 0 : 0.9 + boost * 0.4;
     if (mX >= 0) mX -= w;
     mTracks.forEach(t => { t.style.transform = `translateX(${mX}px)`; });
   });
-  mX = -(mTracks.length ? mTracks[0].scrollWidth / 2 : 0);
+  mX = -(mTracks.length ? (mTracks[0].scrollWidth + 20) / 4 : 0);
   // start right-going marquees at -w
   marquees.forEach(m => { if (m.dir > 0) m.x = -(m.el.scrollWidth / 2); });
 
